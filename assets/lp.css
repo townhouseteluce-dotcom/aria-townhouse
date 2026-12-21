@@ -248,6 +248,8 @@ table.lp .is-key{background:rgba(201,160,99,.1)}
   .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(10,19,41,.97);backdrop-filter:blur(8px);border-top:1px solid rgba(201,160,99,.35);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
   .callbar a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 10px;border-radius:11px;font-size:14.5px;font-weight:800;letter-spacing:-.01em}
   .callbar .cb-tel{background:var(--gold);color:#20180A}
+  .callbar .cb-tel span{display:flex;flex-direction:column;line-height:1.12}
+  .callbar .cb-tel b{font-size:14px;font-weight:800;letter-spacing:.01em}
   .callbar .cb-reserve{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28)}
   .callbar svg{width:17px;height:17px}
 }
@@ -319,12 +321,59 @@ table.lp .is-key{background:rgba(201,160,99,.1)}
   .stat-strip{grid-template-columns:repeat(2,1fr)}
   .phase-grid{grid-template-columns:1fr}
   .bv-trio{grid-template-columns:1fr}
+  .loc-chips{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:520px){
   .stat-strip{gap:8px}
   .stat-card{padding:16px 14px}
   .bv-main figcaption{padding:14px 15px 16px}
   .bv-badge{left:10px;top:10px;font-size:10.5px;padding:5px 10px}
+  .loc-card{padding:20px 16px}
+  .loc-chips{grid-template-columns:repeat(2,1fr);gap:6px}
+  .loc-chips li:last-child{grid-column:1/-1}
+  .loc-card-actions .btn{flex:1;justify-content:center}
+  .resv-phone{padding:14px 14px;gap:10px}
+  .resv-phone em{padding:8px 11px;font-size:12px}
+}
+
+/* ---------- 아리아 v2: 위치 핀 카드 · 예약 접근성 ---------- */
+.loc-card{margin-top:6px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-700) 100%);color:#fff;border-radius:18px;padding:26px 24px;box-shadow:var(--shadow-m);position:relative;overflow:hidden}
+.loc-card::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(201,160,99,.28),transparent 70%);pointer-events:none}
+.loc-card-main{display:flex;gap:14px;align-items:flex-start;position:relative}
+.loc-pin{flex:none;width:46px;height:46px;border-radius:14px;background:rgba(201,160,99,.18);border:1px solid rgba(201,160,99,.55);display:inline-flex;align-items:center;justify-content:center;color:var(--gold-pale)}
+.loc-pin svg{width:24px;height:24px}
+.loc-card .lc-eyebrow{display:block;font-size:10.5px;letter-spacing:.18em;font-weight:800;color:var(--gold-soft);text-transform:uppercase}
+.loc-card-main b{display:block;margin-top:5px;font-size:clamp(17px,2.2vw,22px);line-height:1.4;letter-spacing:-.02em;color:#fff}
+.loc-card-main p{margin-top:5px;font-size:13.4px;line-height:1.65;color:rgba(255,255,255,.78)}
+.loc-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative}
+.loc-card-actions .btn{padding:12px 18px;font-size:14px}
+.loc-card-actions .btn-line{background:rgba(255,255,255,.08);border-color:rgba(201,160,99,.55);color:#fff}
+.loc-card-actions .btn-line:hover{background:rgba(255,255,255,.18)}
+.loc-card-actions .btn-navy{background:#fff;color:var(--navy)}
+.loc-card-actions .btn-navy svg{color:#8E6C36}
+.loc-chips{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:repeat(5,1fr);gap:8px;position:relative}
+.loc-chips li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:11px 10px;text-align:center}
+.loc-chips i{display:block;font-style:normal;font-size:11px;color:var(--gold-soft);font-weight:700;letter-spacing:.02em}
+.loc-chips b{display:block;margin-top:4px;font-size:15px;color:#fff;letter-spacing:-.02em}
+.loc-chips small{display:block;margin-top:2px;font-size:11px;color:rgba(255,255,255,.6)}
+
+.resv-phone{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#14213D,#1B2B4D);color:#fff;border:1px solid rgba(201,160,99,.5);border-radius:16px;padding:18px 22px;margin-bottom:16px;box-shadow:var(--shadow-m);transition:transform .18s ease}
+.resv-phone:hover{transform:translateY(-2px)}
+.rp-ico{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(201,160,99,.2);display:inline-flex;align-items:center;justify-content:center;color:var(--gold-pale)}
+.rp-ico svg{width:22px;height:22px}
+.resv-phone small{display:block;font-size:11.5px;letter-spacing:.06em;color:var(--gold-soft);font-weight:700}
+.resv-phone b{display:block;font-family:var(--ff-serif);font-size:clamp(22px,3vw,30px);line-height:1.2;letter-spacing:.02em}
+.resv-phone em{font-style:normal;margin-left:auto;font-size:13px;font-weight:800;padding:10px 16px;border-radius:999px;background:var(--gold);color:#20180A;white-space:nowrap}
+
+.quick-cta{display:none}
+@media (min-width:821px){
+  .quick-cta{display:flex;flex-direction:column;gap:6px;position:fixed;right:22px;bottom:22px;z-index:55;padding:10px;border-radius:18px;background:rgba(10,19,41,.94);border:1px solid rgba(201,160,99,.45);box-shadow:0 18px 40px -18px rgba(10,19,41,.7);backdrop-filter:blur(8px)}
+  .quick-cta a{display:flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;text-decoration:none}
+  .quick-cta .qc-tel{flex-direction:column;gap:1px;padding:10px 16px;background:var(--gold);color:#20180A}
+  .quick-cta .qc-tel small{font-size:10px;font-weight:800;letter-spacing:.06em;opacity:.8}
+  .quick-cta .qc-tel b{font-size:17px;font-weight:800;letter-spacing:.02em;line-height:1.2}
+  .quick-cta .qc-res{padding:9px 14px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);font-size:13px;font-weight:700}
+  .quick-cta .qc-res:hover{background:rgba(255,255,255,.2)}
 }
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
