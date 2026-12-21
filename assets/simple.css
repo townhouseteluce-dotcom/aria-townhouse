@@ -180,8 +180,9 @@ svg{display:block}
    HERO — 상단 항공뷰 + 아래 글자 (사진이 먼저)
    ========================================================= */
 .hero{
-  position:relative;background:#08101f;color:#fff;isolation:isolate;
+  position:relative;color:#fff;isolation:isolate;
   padding:0;
+  background:linear-gradient(180deg,#08101f 0%,#0c172e 58%,#0f1b36 100%);
 }
 
 .hero-media{
@@ -226,7 +227,6 @@ svg{display:block}
   gap:clamp(24px,4vw,64px);
   padding:clamp(26px,3.2vw,50px) 0 clamp(42px,4.6vw,70px);
   align-items:start;
-  background:linear-gradient(180deg,#08101f 0%,#0c172e 58%,#0f1b36 100%);
 }
 .hero-media + .hero-body{margin-top:-1px}
 .hero-copy{max-width:650px}
@@ -536,7 +536,7 @@ svg{display:block}
 }
 .mod-card:hover{transform:translateY(-3px);box-shadow:0 22px 40px -30px rgba(19,28,51,.55);border-color:#d6c8b0}
 .mc-img{position:relative;overflow:hidden;background:#e7dfd0}
-.mc-img img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.mc-img img{width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 45%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .mod-card:hover .mc-img img{transform:scale(1.04)}
 .mc-tag{
   position:absolute;top:12px;left:12px;z-index:2;
@@ -651,7 +651,7 @@ svg{display:block}
 /* =========================================================
    FOOTER
    ========================================================= */
-.site-foot{background:var(--navy-900);color:rgba(240,236,225,.72);padding:52px 0 40px}
+.site-foot{background:var(--navy-900);color:rgba(240,236,225,.72);padding:52px 0 40px;border-top:1px solid rgba(220,196,155,.12)}
 .foot-inner{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:start}
 .foot-brand{display:flex;align-items:center;gap:14px}
 .foot-mark{
