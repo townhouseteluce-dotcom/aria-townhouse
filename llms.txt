@@ -15,6 +15,7 @@
 
 ## 페이지 구성
 
+- [아리아 타운하우스 심플 시안](https://townhouseteluce-dotcom.github.io/aria-townhouse/simple.html): 생활 포토카드·숏필름·장단점·파주 개발호재 6건·다중 핀 지도·구글어스 구성의 간단 안내 버전
 - [아리아 타운하우스 공식 분양홍보관](https://townhouseteluce-dotcom.github.io/aria-townhouse/): 110여 세대 완성 마을 바로 뒤편 1·2차 총 36세대 — 입지·강점, 1·2차 36세대 구성, 36세대 항공 조감도, 1차 11세대 구성, 39평 2층형 평면도, 모듈러 6종 라인업, 교통·학군, 사전예약 신청, FAQ
 - [사이트맵](https://townhouseteluce-dotcom.github.io/aria-townhouse/sitemap.xml)
 
