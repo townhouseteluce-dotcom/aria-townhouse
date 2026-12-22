@@ -724,6 +724,10 @@ a.rs-card:hover{transform:translateY(-2px)}
 .foot-meta p{margin:0 0 6px}
 .foot-meta a{color:var(--sage-dark);font-weight:700}
 .foot-links{display:flex;flex-wrap:wrap;gap:2px 6px}
+.foot-meta .foot-yt-row{margin:10px 0 12px}
+.foot-meta a.foot-yt{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:8px 16px;border-radius:999px;border:1px solid var(--sage-line);background:var(--sage-soft);color:var(--sage-dark);font-size:.78rem;font-weight:800;line-height:1.35;letter-spacing:-.01em;white-space:normal;transition:background .16s ease,box-shadow .16s ease,transform .16s ease}
+.foot-meta a.foot-yt:hover{background:#dbe6da;box-shadow:0 10px 20px -14px rgba(63,90,68,.55);transform:translateY(-1px)}
+.foot-meta a.foot-yt svg{flex:none;width:20px;height:20px}
 .bar{color:var(--line);margin:0 4px}
 .foot-biz{font-weight:600}
 .foot-note{font-size:.71rem}
