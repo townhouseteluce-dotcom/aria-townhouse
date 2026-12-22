@@ -33,7 +33,7 @@
 <meta name="twitter:description" content="파주 월롱역 · 아리아 타운하우스 1·2차 총 36세대 · 10평~39평형(2층형 39평) · 110여 세대 완성 마을 바로 뒤편 · 쿠팡 로켓배송 생활권 · 영도초 바로 위 언덕">
 <meta name="twitter:image" content="https://townhouseteluce-dotcom.github.io/aria-townhouse/assets/og-aria.jpg">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/lp.css?v=20261221d">
+<link rel="stylesheet" href="assets/lp.css?v=20261222a">
 <style>
 /* ---------- 아리아 타운하우스 전용 ---------- */
 .hero-media img{object-position:center 42%}
@@ -247,7 +247,7 @@
     {
       "@type": "Question",
       "name": "방문은 어떻게 하나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "100% 사전예약제로 운영합니다. 대표번호 031-942-5004로 전화 예약을 주시거나 이 페이지의 사전예약 신청서를 남겨 주시면 방문 일정과 안내를 잡아드립니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "100% 사전예약제로 운영합니다. 직영 문자 예약 010-5533-4663으로 방문 희망일을 문자로 보내시거나 대표번호 031-942-5004로 전화 주시면 방문 일정과 안내를 잡아드립니다." }
     }
   ]
 }
@@ -268,6 +268,10 @@
 <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3.5V7M16 3.5V7"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></symbol>
 <symbol id="i-park" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-6"/><path d="M12 15a5.5 5.5 0 0 0 5.5-5.5A5.5 5.5 0 0 0 12 4a5.5 5.5 0 0 0-5.5 5.5A5.5 5.5 0 0 0 12 15z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
 </defs></svg>
 
 <header class="lp-header">
@@ -289,6 +293,7 @@
       <a href="#reserve">사전예약</a>
     </nav>
     <div class="header-actions">
+      <a class="header-sms" href="#reserve"><svg aria-hidden="true"><use href="#i-sms"/></svg><span>문자 예약</span></a>
       <a class="header-phone" href="tel:0319425004"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>031-942-5004</span></a>
     </div>
   </div>
@@ -328,11 +333,12 @@
         <span class="hero-badge"><span class="dot"></span>금촌역 차량 9분</span>
       </div>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="tel:0319425004"><svg aria-hidden="true"><use href="#i-phone"/></svg>전화로 바로 상담</a>
+        <a class="btn btn-gold" href="tel:0319425004"><svg aria-hidden="true"><use href="#i-phone"/></svg>전화 상담 031-942-5004</a>
+        <a class="btn btn-sms" href="#reserve"><svg aria-hidden="true"><use href="#i-sms"/></svg>직영 문자 예약 010-5533-4663</a>
         <a class="btn btn-ghost" href="#complex"><svg aria-hidden="true"><use href="#i-build"/></svg>36세대 단지 보기</a>
-        <a class="btn btn-ghost" href="#reserve"><svg aria-hidden="true"><use href="#i-calendar"/></svg>사전예약 남기기</a>
       </div>
       <a class="hero-tel" href="tel:0319425004"><svg aria-hidden="true"><use href="#i-phone"/></svg>분양 상담 대표번호 <b>031-942-5004</b></a>
+      <a class="hero-tel hero-tel-sms" href="#reserve"><svg aria-hidden="true"><use href="#i-sms"/></svg>직영 문자 예약 <b data-sms-display>010-5533-4663</b> · 방문 희망일 골라 보내기</a>
     </div>
   </div>
   <div class="hero-strip">
@@ -352,6 +358,7 @@
     <span class="bo-tag">GRAND OPEN</span>
     <p><b>아리아 타운하우스</b> — 파주 월롱역 · 1·2차 총 36세대 · 1차 11세대 우선 분양 · 그랜드 오픈 예정 · 100% 사전예약제로 상담합니다</p>
     <a href="tel:0319425004">031-942-5004</a>
+    <a href="#reserve">직영 문자 예약 010-5533-4663</a>
   </div>
 </div>
 
@@ -448,22 +455,34 @@
       <figure>
         <div class="bv-figwrap">
           <span class="bv-badge">1·2차 총 36세대 항공뷰</span>
-          <img src="assets/birdseye-36-aerial.jpg" alt="이미 완성된 110여 세대 마을 바로 뒤편 언덕에 1차 11세대와 2차 25세대, 총 36세대가 이어지는 아리아 타운하우스 항공 조감도" width="1344" height="756" loading="lazy" decoding="async">
+          <button class="lb-btn" type="button" data-lb data-lb-cap="기존 완성 마을 + 1·2차 36세대 항공뷰" aria-label="36세대 항공뷰 크게 보기">
+            <img src="assets/birdseye-36-aerial.jpg" alt="이미 완성된 110여 세대 마을 바로 뒤편 언덕에 1차 11세대와 2차 25세대, 총 36세대가 이어지는 아리아 타운하우스 항공 조감도" width="1344" height="756" loading="lazy" decoding="async">
+            <span class="lb-hint" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+          </button>
         </div>
         <figcaption><b>기존 완성 마을 + 1·2차 36세대 항공뷰</b>아래쪽에 이미 110여 세대가 거주 중인 마을이 있고, 그 바로 뒤편 언덕으로 1차 11세대와 2차 25세대(확장 예정)가 자연스럽게 이어집니다.</figcaption>
       </figure>
     </div>
     <div class="bv-trio">
       <figure>
-        <img src="assets/hero.jpg" alt="언덕 위 아리아 타운하우스 단지와 아래 영도초등학교, 110세대 마을이 함께 보이는 입지 조감도" width="1600" height="1067" loading="lazy" decoding="async">
+        <button class="lb-btn" type="button" data-lb data-lb-cap="입지 조감도 — 영도초와 110여 세대 마을" aria-label="입지 조감도 크게 보기">
+          <img src="assets/hero.jpg" alt="언덕 위 아리아 타운하우스 단지와 아래 영도초등학교, 110세대 마을이 함께 보이는 입지 조감도" width="1600" height="1067" loading="lazy" decoding="async">
+          <span class="lb-hint" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+        </button>
         <figcaption><b>입지 조감도</b>단지가 영도초와 기존 마을을 내려다보는 위치에 놓입니다.</figcaption>
       </figure>
       <figure>
-        <img src="assets/site-a.jpg" alt="도로를 중심으로 양쪽에 전원주택이 늘어선 아리아 타운하우스 1차 11세대 항공 배치 조감도" width="1600" height="1067" loading="lazy" decoding="async">
+        <button class="lb-btn" type="button" data-lb data-lb-cap="1차 11세대 배치도" aria-label="1차 11세대 배치도 크게 보기">
+          <img src="assets/site-a.jpg" alt="도로를 중심으로 양쪽에 전원주택이 늘어선 아리아 타운하우스 1차 11세대 항공 배치 조감도" width="1600" height="1067" loading="lazy" decoding="async">
+          <span class="lb-hint" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+        </button>
         <figcaption><b>1차 11세대 배치도</b>도로를 따라 11세대가 배치되고, 입구 쪽에 모듈러 세대가 들어섭니다.</figcaption>
       </figure>
       <figure>
-        <img src="assets/entrance.jpg" alt="단지 입구에서 바라본 모듈러 주택과 전원주택 전경 조감도" width="1600" height="1067" loading="lazy" decoding="async">
+        <button class="lb-btn" type="button" data-lb data-lb-cap="단지 입구 전경" aria-label="단지 입구 전경 크게 보기">
+          <img src="assets/entrance.jpg" alt="단지 입구에서 바라본 모듈러 주택과 전원주택 전경 조감도" width="1600" height="1067" loading="lazy" decoding="async">
+          <span class="lb-hint" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+        </button>
         <figcaption><b>단지 입구 전경</b>좌측 모듈러와 우측 2층형 전원주택이 마주 보는 입구 동선입니다.</figcaption>
       </figure>
     </div>
@@ -822,56 +841,91 @@
     <div class="sec-head">
       <div>
         <span class="eyebrow on-light">Reservation</span>
-        <h2 class="title">100% 사전예약제<br><span class="thin">방문 희망일을 남겨 주시면 대표번호로 안내드립니다</span></h2>
-        <p class="lead">현장은 예약제로 운영합니다. 아래 신청 내용을 확인하신 뒤 <b>대표번호 031-942-5004</b>로 전화 주시면 담당자가 방문 일정과 안내를 잡아드립니다.</p>
+        <h2 class="title">100% 사전예약제<br><span class="thin">방문 희망일을 골라 문자로 바로 예약하세요</span></h2>
+        <p class="lead">현장은 예약제로 운영합니다. 아래에서 <b>방문 희망일·시간대·관심 구성</b>을 고르고 성함과 연락처를 적으면 보낼 문자가 자동으로 완성됩니다. <b>직영 문자 예약 010-5533-4663</b>으로 바로 보내시거나, <b>전화 상담 031-942-5004</b>로 전화 주셔도 됩니다.</p>
       </div>
     </div>
 
-    <a class="resv-phone" href="tel:0319425004" aria-label="대표번호 031-942-5004로 전화해 사전예약하기">
-      <span class="rp-ico" aria-hidden="true"><svg><use href="#i-phone"/></svg></span>
-      <span><small>전화 한 통으로 바로 예약 · 100% 사전예약제</small><b>031-942-5004</b></span>
-      <em>바로 전화하기</em>
-    </a>
+    <div class="resv-pair">
+      <a class="resv-phone" href="tel:0319425004" aria-label="전화 상담 031-942-5004로 전화해 사전예약하기">
+        <span class="rp-ico" aria-hidden="true"><svg><use href="#i-phone"/></svg></span>
+        <span><small>전화 상담 · 유선 대표번호 · 100% 사전예약제</small><b>031-942-5004</b></span>
+        <em>전화 걸기</em>
+      </a>
+      <a class="resv-phone is-sms" href="sms:01055334663" data-sms-link aria-label="직영 문자 예약 010-5533-4663으로 문자 보내기">
+        <span class="rp-ico" aria-hidden="true"><svg><use href="#i-sms"/></svg></span>
+        <span><small>직영 문자 예약 · 문자 수신 번호</small><b data-sms-display>010-5533-4663</b></span>
+        <em>문자 보내기</em>
+      </a>
+    </div>
 
     <div class="grid grid-2" style="align-items:start">
-      <form class="resv" id="resvForm" novalidate>
-        <h3>사전예약 · 상담 신청</h3>
-        <p class="hint">사이트에는 저장되지 않습니다. 내용을 확인한 뒤 대표번호로 전화해 예약하실 수 있습니다.</p>
-        <div class="fr">
+      <form class="sms-card" id="smsForm" novalidate>
+        <div class="sf-head">
           <div>
-            <label for="r-name">성함 <span class="req">*</span></label>
-            <input id="r-name" name="name" type="text" autocomplete="name" placeholder="홍길동">
+            <p class="sf-kicker">TEXT RESERVATION</p>
+            <h3 class="sf-title">직영 문자 예약</h3>
           </div>
-          <div>
-            <label for="r-phone">연락처 <span class="req">*</span></label>
-            <input id="r-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+          <p class="sf-to"><small>받는 번호</small><b>직영 문자 예약 <span data-sms-display>010-5533-4663</span></b></p>
+        </div>
+
+        <div class="sf-field" role="group" aria-labelledby="sfLegDate">
+          <p class="sf-legend" id="sfLegDate"><span class="sf-step">1</span>방문 희망일</p>
+          <div class="sf-chips">
+            <button type="button" class="sf-chip sf-chip-date" data-quick-date="today" aria-pressed="false"><span>오늘</span><small data-qcd-sub>12/22 (화)</small></button>
+            <button type="button" class="sf-chip sf-chip-date" data-quick-date="tomorrow" aria-pressed="false"><span>내일</span><small data-qcd-sub>12/23 (수)</small></button>
+            <button type="button" class="sf-chip sf-chip-date" data-quick-date="weekend" aria-pressed="false"><span>이번 주말</span><small data-qcd-sub>12/26 (토)</small></button>
+          </div>
+          <label class="sf-date-label" for="smsDate"><svg aria-hidden="true"><use href="#i-calendar"/></svg>다른 날짜 직접 선택</label>
+          <input class="sf-input" id="smsDate" name="visitDate" type="date">
+        </div>
+
+        <div class="sf-field" role="group" aria-labelledby="sfLegTime">
+          <p class="sf-legend" id="sfLegTime"><span class="sf-step">2</span>희망 시간대</p>
+          <div class="sf-chips">
+            <button type="button" class="sf-chip" data-time="오전 10~12시" aria-pressed="false">오전 10~12시</button>
+            <button type="button" class="sf-chip" data-time="오후 1~3시" aria-pressed="false">오후 1~3시</button>
+            <button type="button" class="sf-chip" data-time="오후 3~5시" aria-pressed="false">오후 3~5시</button>
+            <button type="button" class="sf-chip" data-time="협의" aria-pressed="false">협의</button>
           </div>
         </div>
-        <label for="r-model">관심 구성</label>
-        <select id="r-model" name="model">
-          <option>루나 17 (모듈러 · 입구 1번 필지)</option>
-          <option>아모라 10 + 키친가든·데크 (입구 2번 필지)</option>
-          <option>2층형 · 총 39평 (1층 26평 + 2층 11평)</option>
-          <option>1층 단층형</option>
-          <option>벙커주차장 설계 세대 (상단부 2필지)</option>
-          <option>2차 25세대 확장 예정 (사전 상담 대기)</option>
-          <option>아직 미정 · 전체 상담</option>
-        </select>
-        <label for="r-date">방문 희망일</label>
-        <input id="r-date" name="date" type="date">
-        <label for="r-msg">남기실 내용</label>
-        <textarea id="r-msg" name="message" rows="3" placeholder="예) 2억 원대 필지 조건과 방문 가능한 시간을 알고 싶습니다."></textarea>
-        <button class="btn btn-gold resv-sub" type="submit"><svg aria-hidden="true"><use href="#i-calendar"/></svg>예약 내용 확인</button>
-        <p class="fnote">신청 내용을 확인하신 뒤 대표번호로 전화해 주시면 바로 예약해 드립니다 — 031-942-5004</p>
-        <div class="resv-out" id="resvOut" hidden>
-          <b style="color:var(--navy)">아래 내용을 확인하고 대표번호로 전화해 주세요.</b>
-          <pre id="resvText"></pre>
-          <div class="ro-btns">
-            <a class="btn btn-gold" href="tel:0319425004"><svg aria-hidden="true"><use href="#i-phone"/></svg>031-942-5004로 전화 연결</a>
-            <button class="btn btn-navy" id="resvCopy" type="button"><svg aria-hidden="true"><use href="#i-check"/></svg>신청 내용 복사</button>
+
+        <div class="sf-field" role="group" aria-labelledby="sfLegInterest">
+          <p class="sf-legend" id="sfLegInterest"><span class="sf-step">3</span>관심 구성</p>
+          <div class="sf-chips">
+            <button type="button" class="sf-chip" data-interest="1차 11세대 루나17·아모라10" aria-pressed="false">1차 11세대 루나17·아모라10</button>
+            <button type="button" class="sf-chip" data-interest="2층형 39평" aria-pressed="false">2층형 39평</button>
+            <button type="button" class="sf-chip" data-interest="1층 단층형" aria-pressed="false">1층 단층형</button>
+            <button type="button" class="sf-chip" data-interest="2차 25세대 상담 대기" aria-pressed="false">2차 25세대 상담 대기</button>
+            <button type="button" class="sf-chip" data-interest="기타 상담" aria-pressed="false">기타 상담</button>
           </div>
-          <p class="fnote" id="resvCopyNote" aria-live="polite"></p>
         </div>
+
+        <div class="sf-row">
+          <div class="sf-fieldline">
+            <label class="sf-legend" for="smsName"><span class="sf-step">4</span>성함 <small>선택</small></label>
+            <input class="sf-input" id="smsName" name="name" type="text" autocomplete="name" placeholder="홍길동" maxlength="20">
+          </div>
+          <div class="sf-fieldline">
+            <label class="sf-legend" for="smsPhone"><span class="sf-step">5</span>연락처 <small>선택</small></label>
+            <input class="sf-input" id="smsPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="20">
+          </div>
+        </div>
+
+        <div class="sf-preview">
+          <p class="sf-preview-cap"><svg aria-hidden="true"><use href="#i-sms"/></svg>보낼 문자 미리보기<small>· 자동 완성</small></p>
+          <pre class="sf-preview-body" id="smsPreview" aria-live="polite"></pre>
+        </div>
+
+        <div class="sf-actions">
+          <a class="btn btn-gold sf-send" id="smsOpen" data-sms-link href="sms:01055334663" aria-label="직영 문자 예약 010-5533-4663으로 문자 앱 열기">
+            <svg aria-hidden="true"><use href="#i-sms"/></svg>문자 앱으로 보내기
+          </a>
+          <button class="btn btn-navy" id="smsCopy" type="button">
+            <svg aria-hidden="true"><use href="#i-copy"/></svg>문자 내용 복사
+          </button>
+        </div>
+        <p class="sf-note" id="smsCopyNote">문자 앱이 열리면 내용을 확인하고 <b>보내기</b>만 누르시면 됩니다. 버튼이 열리지 않는 PC에서는 <b>문자 내용 복사</b>로 복사해 주세요. 사이트에는 저장되지 않습니다.</p>
       </form>
 
       <div>
@@ -889,14 +943,16 @@
         </article>
         <article class="card-box" style="margin-top:14px">
           <span class="num">02</span>
-          <h3>대표번호 · 상담 · 지도</h3>
+          <h3>전화 상담 · 직영 문자 예약 · 지도</h3>
           <p>
-            대표번호 <b>031-942-5004</b> (100% 사전예약제)<br>
-            위 신청서에 내용을 남기고 대표번호로 전화하시면 바로 안내해 드립니다<br>
+            전화 상담 <b>031-942-5004</b> (유선 대표번호 · 100% 사전예약제)<br>
+            직영 문자 예약 <b>010-5533-4663</b> (문자 수신 번호)<br>
+            위에서 문자를 보내시거나 대표번호로 전화하시면 담당자가 확인 후 방문 일정을 안내해 드립니다<br>
             주소 경기도 파주시 월롱면 위전리 44-39번지 외
           </p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-            <a class="btn btn-gold" href="tel:0319425004"><svg aria-hidden="true"><use href="#i-phone"/></svg>전화 상담</a>
+            <a class="btn btn-gold" href="sms:01055334663" data-sms-link><svg aria-hidden="true"><use href="#i-sms"/></svg>직영 문자 예약</a>
+            <a class="btn btn-navy" href="tel:0319425004"><svg aria-hidden="true"><use href="#i-phone"/></svg>전화 상담</a>
             <a class="btn btn-line" href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%8C%8C%EC%A3%BC%EC%8B%9C%20%EC%9B%94%EB%A1%B1%EB%A9%B4%20%EC%9C%84%EC%A0%84%EB%A6%AC%2044-39" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>카카오맵</a>
             <a class="btn btn-line" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%8C%8C%EC%A3%BC%EC%8B%9C%20%EC%9B%94%EB%A1%B1%EB%A9%B4%20%EC%9C%84%EC%A0%84%EB%A6%AC%2044-39" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>네이버 지도</a>
           </div>
@@ -950,7 +1006,7 @@
       </details>
       <details>
         <summary>방문은 어떻게 하나요?</summary>
-        <div class="faq-body"><b>100% 사전예약제</b>입니다. 이 페이지의 사전예약 신청서에 내용을 남기신 뒤 <b>대표번호 031-942-5004</b>로 전화하시면 담당자가 확인 후 방문 일정을 안내드립니다. 공정 상황에 따라 현장 확인 가능 범위가 달라질 수 있습니다.</div>
+        <div class="faq-body"><b>100% 사전예약제</b>입니다. 이 페이지 사전예약 섹션에서 방문 희망일·시간대를 고른 뒤 <b>직영 문자 예약 010-5533-4663</b>으로 문자를 보내시거나 <b>전화 상담 031-942-5004</b>로 전화하시면 담당자가 확인 후 방문 일정을 안내드립니다. 공정 상황에 따라 현장 확인 가능 범위가 달라질 수 있습니다.</div>
       </details>
     </div>
   </div>
@@ -965,8 +1021,9 @@
       <b>031-942-5004</b>
     </a>
     <div class="cta-actions">
-      <a class="btn btn-gold" href="tel:0319425004"><svg aria-hidden="true"><use href="#i-phone"/></svg>전화 상담</a>
-      <a class="btn btn-ghost" href="#reserve"><svg aria-hidden="true"><use href="#i-calendar"/></svg>사전예약 남기기</a>
+      <a class="btn btn-gold" href="sms:01055334663" data-sms-link><svg aria-hidden="true"><use href="#i-sms"/></svg>직영 문자 예약 010-5533-4663</a>
+      <a class="btn btn-ghost" href="tel:0319425004"><svg aria-hidden="true"><use href="#i-phone"/></svg>전화 상담 031-942-5004</a>
+      <a class="btn btn-ghost" href="#reserve"><svg aria-hidden="true"><use href="#i-calendar"/></svg>방문 예약 폼</a>
       <a class="btn btn-ghost" href="#birdseye"><svg aria-hidden="true"><use href="#i-home"/></svg>36세대 조감도 보기</a>
     </div>
     <p class="cta-note">상담은 아리아 타운하우스 공식 분양홍보관에서 진행합니다. 표시된 금액·거리·구성은 상담 시점 기준이며, 계약 전 확정 내용을 다시 확인해 드립니다.</p>
@@ -988,11 +1045,12 @@
         <a href="#birdseye">조감도</a>
         <a href="#reserve">사전예약</a>
         <a href="tel:0319425004">031-942-5004</a>
+        <a href="sms:01055334663" data-sms-link>문자 예약 010-5533-4663</a>
       </div>
     </div>
     <address>
       <b style="color:rgba(255,255,255,.82)">아리아 타운하우스 공식 분양홍보관</b><br>
-      파주 월롱역 · 아리아 타운하우스 1·2차 총 36세대 · 경기도 파주시 월롱면 위전리 44-39번지 외 · 1차 11세대 우선 분양 · 100% 사전예약제
+      파주 월롱역 · 아리아 타운하우스 1·2차 총 36세대 · 경기도 파주시 월롱면 위전리 44-39번지 외 · 1차 11세대 우선 분양 · 100% 사전예약제 · 전화 상담 031-942-5004 · 직영 문자 예약 010-5533-4663
     </address>
     <div class="f-biz">
       상호 (주)하우스링(HOUSE RING) · 대표 이명열 · 사업자등록번호 693-87-03853 · 대표번호 031-942-5004 · 사업장 경기도 파주시 아리랑로 23-5(금촌동)
@@ -1002,64 +1060,32 @@
 </footer>
 
 <div class="quick-cta" aria-label="빠른 상담·예약">
-  <a class="qc-tel" href="tel:0319425004"><small>100% 사전예약제 · 대표번호</small><b>031-942-5004</b></a>
-  <a class="qc-res" href="#reserve"><svg aria-hidden="true" style="width:15px;height:15px"><use href="#i-calendar"/></svg>사전예약 신청</a>
+  <a class="qc-tel" href="tel:0319425004"><small>전화 상담 · 100% 사전예약제</small><b>031-942-5004</b></a>
+  <a class="qc-sms" href="sms:01055334663" data-sms-link><svg aria-hidden="true"><use href="#i-sms"/></svg>직영 문자 예약 010-5533-4663</a>
+  <a class="qc-res" href="#reserve"><svg aria-hidden="true" style="width:15px;height:15px"><use href="#i-calendar"/></svg>방문 예약 신청</a>
 </div>
 
 <div class="callbar">
   <a class="cb-tel" href="tel:0319425004"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>전화 상담<b>031-942-5004</b></span></a>
-  <a class="cb-reserve" href="#reserve"><svg aria-hidden="true"><use href="#i-calendar"/></svg>사전예약</a>
+  <a class="cb-sms" href="sms:01055334663" data-sms-link><svg aria-hidden="true"><use href="#i-sms"/></svg><span>문자 예약<b>010-5533-4663</b></span></a>
+  <a class="cb-loc" href="#location"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>위치</span></a>
 </div>
 
-<script>
-(function(){
-  var PHONE = '031-942-5004';
-  var form = document.getElementById('resvForm');
-  if (form) {
-    var out = document.getElementById('resvOut');
-    var pre = document.getElementById('resvText');
-    var copyBtn = document.getElementById('resvCopy');
-    var copyNote = document.getElementById('resvCopyNote');
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      var name = (document.getElementById('r-name').value || '').trim();
-      var phone = (document.getElementById('r-phone').value || '').trim();
-      if (!name){ alert('성함을 입력해 주세요.'); document.getElementById('r-name').focus(); return; }
-      if (!phone){ alert('연락처를 입력해 주세요.'); document.getElementById('r-phone').focus(); return; }
-      var model = document.getElementById('r-model').value;
-      var date = document.getElementById('r-date').value;
-      var msg = (document.getElementById('r-msg').value || '').trim();
+<!-- 이미지 확대 보기 -->
+<dialog class="lightbox" id="lightbox" aria-label="이미지 확대 보기">
+  <div class="lb-inner">
+    <button class="lb-close" type="button" data-lb-close aria-label="확대 보기 닫기"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <button class="lb-nav lb-prev" type="button" data-lb-prev aria-label="이전 사진"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+    <figure class="lb-figure">
+      <img id="lbImg" src="assets/hero.jpg" alt="">
+      <figcaption><span id="lbCap"></span><em id="lbCount"></em></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" type="button" data-lb-next aria-label="다음 사진"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+  </div>
+</dialog>
 
-      var lines = [];
-      lines.push('[아리아 타운하우스 사전예약 문의]');
-      lines.push('성함: ' + name);
-      lines.push('연락처: ' + phone);
-      lines.push('관심 구성: ' + model);
-      lines.push('방문 희망일: ' + (date || '미정 (전화 협의)'));
-      if (msg) lines.push('문의 내용: ' + msg);
-      pre.textContent = lines.join('\n');
-      copyNote.textContent = '';
-      out.hidden = false;
-      out.scrollIntoView({behavior:'smooth', block:'center'});
-    });
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function(){
-        var text = pre.textContent || '';
-        var done = function(){ copyNote.textContent = '신청 내용이 복사되었습니다. 대표번호 ' + PHONE + '로 전화해 주세요.'; };
-        var fail = function(){ copyNote.textContent = '복사가 어려우면 위 내용을 길게 눌러 선택해 주세요. 대표번호 ' + PHONE; };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, fail);
-        } else {
-          try {
-            var ta = document.createElement('textarea');
-            ta.value = text; document.body.appendChild(ta); ta.select();
-            document.execCommand('copy'); document.body.removeChild(ta); done();
-          } catch(err){ fail(); }
-        }
-      });
-    }
-  }
-})();
-</script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/aria-ui.js?v=20261222a" defer></script>
 </body>
 </html>
