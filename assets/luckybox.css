@@ -1,0 +1,129 @@
+/* =========================================================
+   ARIA LUCKYBOX — 사전예약 방문 고객 전원 럭키박스 증정
+   첫 화면 팝업 + #reserve 상단 소배너 (index.html · simple.html 공통)
+   워밍 화이트 · 핑크 포인트 · 2026-12-22
+   ========================================================= */
+:root{
+  --lk-pink:#ffb7c3;
+  --lk-pink-soft:#fff2f4;
+  --lk-pink-line:#f6c9d1;
+  --lk-rose:#d2476a;
+  --lk-rose-deep:#a92c4b;
+  --lk-ink:#3a2329;
+  --lk-muted:#7d6a6f;
+  --lk-cream:#fffdfb;
+}
+html.lucky-open{overflow:hidden}
+
+/* ---------- 팝업 ---------- */
+.lucky-pop[hidden]{display:none !important}
+.lucky-pop{
+  position:fixed;inset:0;z-index:300;
+  display:grid;place-items:center;padding:16px;
+}
+.lucky-pop-backdrop{
+  position:absolute;inset:0;background:rgba(40,24,30,.5);
+  opacity:0;transition:opacity .2s ease;
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+}
+.lucky-pop-card{
+  position:relative;width:min(400px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;
+  padding:26px 22px 14px;border-radius:28px;
+  border:1px solid var(--lk-pink-line);
+  background:linear-gradient(180deg,#fff1f4 0%,var(--lk-cream) 42%);
+  box-shadow:0 30px 70px -22px rgba(110,30,55,.55),0 0 0 5px rgba(255,255,255,.42);
+  text-align:center;outline:none;
+  opacity:0;transform:translateY(14px) scale(.97);
+  transition:opacity .22s ease,transform .22s ease;
+}
+.lucky-pop.is-on .lucky-pop-backdrop{opacity:1}
+.lucky-pop.is-on .lucky-pop-card{opacity:1;transform:none}
+
+.lucky-pop-x{
+  position:absolute;top:12px;right:12px;z-index:2;display:grid;place-items:center;
+  width:36px;height:36px;padding:0;border-radius:50%;
+  border:1px solid var(--lk-pink-line);background:#fff;color:var(--lk-ink);cursor:pointer;
+  box-shadow:0 6px 14px -8px rgba(110,30,55,.35);transition:background .16s ease;
+}
+.lucky-pop-x:hover{background:#ffe9ee}
+.lucky-pop-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+
+.lucky-pop-badge{
+  display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;
+  background:#ffe1e7;color:var(--lk-rose-deep);
+  font-size:.7rem;font-weight:800;letter-spacing:-.01em;line-height:1.4;
+}
+.lucky-pop-pic{
+  height:clamp(150px,25vh,220px);margin:12px 0 4px;border-radius:20px;overflow:hidden;
+  background:var(--lk-pink);display:grid;place-items:center;
+}
+.lucky-pop-pic img{height:clamp(150px,25vh,220px);width:auto;max-width:100%;object-fit:contain;display:block}
+
+.lucky-pop-title{
+  margin:10px 0 0;
+  font-family:"Gowun Batang","Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  font-size:clamp(1.22rem,4.8vw,1.46rem);font-weight:700;line-height:1.38;letter-spacing:-.02em;
+  color:var(--lk-ink);word-break:keep-all;
+}
+.lucky-pop-title em{font-style:normal;color:var(--lk-rose);box-shadow:inset 0 -0.34em 0 rgba(255,183,195,.55);padding:0 2px}
+.lucky-pop-sub{margin:8px 0 0;font-size:.86rem;font-weight:600;color:#5f474d;line-height:1.55;word-break:keep-all}
+.lucky-pop-note{margin:7px 0 0;font-size:.74rem;font-weight:600;color:#7d5b62;line-height:1.5;word-break:keep-all}
+
+.lucky-pop-cta{
+  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:13px 0 0;
+  padding:14px 16px;border:0;border-radius:999px;
+  background:linear-gradient(135deg,#e4587b 0%,#c93c60 100%);color:#fff;
+  font-size:.96rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;cursor:pointer;
+  box-shadow:0 14px 26px -12px rgba(201,60,96,.7);
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.lucky-pop-cta:hover{transform:translateY(-1px);box-shadow:0 18px 30px -12px rgba(201,60,96,.75)}
+.lucky-pop-today{
+  display:inline-block;margin:4px auto 0;padding:7px 12px;border:0;background:none;
+  color:#8b7379;font-size:.76rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;
+}
+.lucky-pop-today:hover{color:var(--lk-rose-deep)}
+.lucky-pop-cta:focus-visible,.lucky-pop-today:focus-visible,.lucky-pop-x:focus-visible,.lucky-banner-btn:focus-visible{
+  outline:2px solid var(--lk-rose-deep);outline-offset:2px;
+}
+
+/* ---------- #reserve 상단 소배너 ---------- */
+.lucky-banner{
+  position:relative;display:flex;align-items:center;gap:14px;
+  max-width:980px;margin:0 auto clamp(20px,3vw,34px);padding:14px 16px 14px 14px;
+  border-radius:24px;border:1px solid var(--lk-pink-line);
+  background:linear-gradient(120deg,#fff1f4 0%,var(--lk-cream) 52%,#ffeef2 100%);
+  box-shadow:0 16px 36px -24px rgba(170,50,85,.55);text-align:left;
+}
+.lucky-banner-pic{flex:0 0 68px;width:68px;height:68px;border-radius:18px;overflow:hidden;background:var(--lk-pink)}
+.lucky-banner-pic img{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block}
+.lucky-banner-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.lucky-banner-badge{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;
+  background:#ffe1e7;color:var(--lk-rose-deep);
+  font-size:.65rem;font-weight:800;line-height:1.4;
+}
+.lucky-banner-txt strong{
+  display:block;font-size:clamp(.92rem,1.7vw,1.06rem);font-weight:800;letter-spacing:-.02em;line-height:1.4;
+  color:var(--lk-ink);word-break:keep-all;
+}
+.lucky-banner-txt strong em{font-style:normal;color:var(--lk-rose)}
+.lucky-banner-sub{display:block;font-size:.74rem;color:#6d555b;line-height:1.5;word-break:keep-all}
+.lucky-banner-note{display:block;font-size:.68rem;font-weight:600;color:#7d5b62;line-height:1.45;margin-top:1px;word-break:keep-all}
+.lucky-banner-btn{
+  flex:0 0 auto;padding:10px 16px;border:0;border-radius:999px;
+  background:#d4496c;color:#fff;font-size:.8rem;font-weight:800;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;
+  box-shadow:0 10px 20px -10px rgba(201,60,96,.65);transition:transform .16s ease,background .16s ease;
+}
+.lucky-banner-btn:hover{background:#c33c5f;transform:translateY(-1px)}
+
+@media (max-width:640px){
+  .lucky-banner{flex-wrap:wrap;gap:10px 12px;padding:12px;border-radius:20px}
+  .lucky-banner-pic{flex-basis:54px;width:54px;height:54px;border-radius:15px}
+  .lucky-banner-txt{flex:1 1 60%}
+  .lucky-banner-btn{flex:1 1 100%;padding:11px 14px}
+}
+@media (max-width:380px){
+  .lucky-pop{padding:10px}
+  .lucky-pop-card{padding:24px 16px 12px}
+}
