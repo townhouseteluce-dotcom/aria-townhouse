@@ -10,4 +10,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://townhouseteluce-dotcom.github.io/aria-townhouse/sitemap.xml
+Sitemap: https://xn--oy2b27nt6bba43pxa711p3ui.com/sitemap.xml

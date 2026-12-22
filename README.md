@@ -3,8 +3,8 @@
 파주시 월롱면 위전리 44-39번지 외 **아리아 타운하우스(1·2차 총 36세대)** 공식 분양홍보관 랜딩 페이지입니다.
 `index.html` 한 장과 `assets/`만 있으면 동작합니다(빌드·서버 없음, 외부 핫링크 없음).
 
-- **배포 URL**: https://townhouseteluce-dotcom.github.io/aria-townhouse/
-- **연결 예정 도메인**: `아리아타운하우스.com` (`xn--oy2b27nt6bba43pxa711p3ui.com`)
+- **공식 도메인**: https://xn--oy2b27nt6bba43pxa711p3ui.com/ (`아리아타운하우스.com` · CNAME 연결 완료 · canonical·OG·sitemap 모두 이 도메인 기준)
+- **배포(백업) URL**: https://townhouseteluce-dotcom.github.io/aria-townhouse/
 - **전화 상담 대표번호**: `031-942-5004` (`tel:0319425004`) — 유선 대표번호, 헤더·히어로·CTA·푸터·JSON-LD 동일하게 유지
 - **직영 문자 예약**: `010-5533-4663` (`sms:01055334663`) — 문자 수신 휴대폰 번호. 폼에서 자동 완성된 문자 본문이 `sms:` 앱으로 열림 (Android `?body=`, iOS `&body=` 자동 분기) + PC용 `문자 내용 복사` 버튼 · 토스트 알림
 - **연락처 설정 한 곳**: `assets/aria-ui.js` 상단 `CONFIG`(`TEL_NUMBER`·`TEL_DISPLAY`·`SMS_NUMBER`·`SMS_DISPLAY`). 번호를 바꿀 때는 이 파일과 HTML에 적힌 표기만 바꾸면 됨
@@ -56,16 +56,18 @@
 | `entrance.jpg` | 1600×1067 | 단지 입구 전경 |
 | `plan-39-1f.jpg` / `plan-39-2f.jpg` | 1028×815 / 1028×904 | 39평 2층형 1·2층 평면도 |
 | `models/amora.jpg` 외 6종 | 1000px대 | 현장 시공 단독형 전원주택 모델 실사 |
-| `og-aria.jpg` | 1200×630 | OG 대표 이미지 (36세대 항공뷰 크롭) |
+| `og-aria-v4.jpg` | 1200×630 | OG 대표 이미지 — v4 초록 마당·우드 데크 연출 컷 (index·simple 공통)
+| `og-aria.jpg` | 1200×630 | 구 OG 이미지 — 36세대 항공뷰 크롭 (백업) |
 | `favicon.svg` | — | ARIA 모노그램 파비콘 |
 | `lp.css` | — | 랜딩 스타일 |
 
 ## SEO · 메타
 
 - `index.html` head: title·description·keywords·canonical·OG·Twitter 카드·`Residence` JSON-LD(`numberOfAccommodationUnits: 36`)·`FAQPage` JSON-LD
-- `robots.txt`: 전 페이지 허용 + sitemap
-- `sitemap.xml`: 현재 배포 URL 1건
-- `llms.txt`: 단지 요약
+- `robots.txt`: 전 페이지 허용 + `https://xn--oy2b27nt6bba43pxa711p3ui.com/sitemap.xml`
+- `sitemap.xml`: 공식 도메인 기준 2건 (`/` · `/simple.html`)
+- `llms.txt`: 단지 요약 (공식 도메인 링크)
+- `index.html`·`simple.html` 모두 canonical·og:url·og:image(`assets/og-aria-v4.jpg`)를 공식 도메인으로 통일
 
 ## 배포
 
