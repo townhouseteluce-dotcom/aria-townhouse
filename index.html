@@ -574,66 +574,126 @@ section[id]{scroll-margin-top:76px}
 }
 
 /* =========================================================
-   07 · RESERVE
+   07 · RESERVE  (v5 · 달력 · 단계형 방문예약 카드)
    ========================================================= */
 .reserve{
   padding:clamp(58px,7.4vw,100px) 0 clamp(62px,7.8vw,104px);
   background:linear-gradient(180deg,#fbf7ef 0%,#eaf1e6 100%);
   border-top:1px solid var(--line);
+  --bkc-err:#c2553c;
+  --bkc-err-soft:#fbeae4;
+  --bkc-serif:var(--serif,"Nanum Myeongjo",Georgia,serif);
 }
-.reserve-head{max-width:700px;margin:0 auto clamp(22px,3.2vw,40px);text-align:center}
+.reserve-head{max-width:720px;margin:0 auto clamp(22px,3.2vw,40px);text-align:center}
 .reserve-head .kicker{justify-content:center}
 .reserve-head .title .hl{color:var(--sage-deep);box-shadow:inset 0 -0.28em 0 rgba(190,214,170,.45);padding:0 4px}
+.reserve-head .lead{margin-top:10px}
 
-.resv-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:16px;align-items:start}
-.sms-form{background:#fff;border:1px solid var(--line);border-radius:26px;padding:24px 24px 20px;box-shadow:var(--shadow)}
-.sf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.sf-kicker{margin:0;font-size:.64rem;font-weight:800;letter-spacing:.16em;color:var(--sage)}
-.sf-title{margin:4px 0 0;font-family:var(--serif);font-size:1.3rem;font-weight:700;letter-spacing:-.02em}
-.sf-to{display:flex;flex-direction:column;align-items:flex-end;line-height:1.3}
-.sf-to small{font-size:.66rem;font-weight:600;color:var(--muted)}
-.sf-to b{font-size:.86rem;font-weight:800;color:var(--sage-deep)}
-.sf-field{margin:0 0 14px}
-.sf-legend{display:flex;align-items:center;gap:7px;margin:0 0 8px;font-size:.85rem;font-weight:800;color:var(--ink)}
-.sf-legend small{font-size:.69rem;font-weight:600;color:var(--muted)}
-.sf-step{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--sage);color:#fff;font-size:.66rem;font-weight:800;line-height:1}
-.sf-chips{display:flex;flex-wrap:wrap;gap:7px}
-.sf-chip{
-  display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:12px;
-  border:1px solid var(--line);background:#fff;font-size:.82rem;font-weight:700;color:var(--ink-2);
-  cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease;
+/* --- 예약 카드 --- */
+.bk-card{
+  display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+  gap:clamp(20px,3vw,40px);align-items:start;
+  background:#fff;border:1px solid var(--line);border-radius:28px;
+  padding:clamp(18px,2.8vw,34px);box-shadow:var(--shadow);scroll-margin-top:92px;
 }
-.sf-chip:hover{border-color:var(--sage-line);background:var(--sage-soft)}
-.sf-chip.is-on{background:var(--sage);border-color:var(--sage);color:#fff}
-.sf-chip-date{flex-direction:column;align-items:flex-start;gap:1px;padding:7px 12px}
-.sf-chip-date small{font-size:.68rem;font-weight:600;opacity:.8}
-.sf-date-label{display:inline-flex;align-items:center;gap:6px;margin:8px 0 6px;font-size:.76rem;font-weight:700;color:var(--muted)}
-.sf-date-label svg{width:14px;height:14px}
-.sf-input{
-  width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);
-  background:#fdfcf9;font:inherit;font-size:.89rem;color:var(--ink);
-}
-.sf-input:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px var(--sage-soft)}
-input[type="date"].sf-input{max-width:220px}
-.sf-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.sf-fieldline{min-width:0}
-.sf-fieldline .sf-legend{margin-bottom:6px}
-.sf-preview{margin-bottom:14px;padding:12px 14px;border-radius:16px;background:var(--paper);border:1px dashed var(--sage-line)}
-.sf-preview-cap{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:.75rem;font-weight:800;color:var(--sage-deep)}
-.sf-preview-cap svg{width:14px;height:14px}
-.sf-preview-cap small{font-weight:600;color:var(--muted)}
-.sf-preview-body{margin:0;font-family:inherit;font-size:.81rem;line-height:1.62;white-space:pre-wrap;word-break:break-word;color:var(--ink-2)}
-.sf-actions{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
-.sf-actions .btn{padding:13px 10px;border-radius:14px;font-size:.86rem}
-.sf-note{margin:10px 0 0;font-size:.73rem;color:var(--muted);line-height:1.6}
-.sf-note b{color:var(--ink-2)}
+.bk-fields{display:contents}
+.bk-legend{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 9px;font-size:.88rem;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.bk-legend small{font-size:.68rem;font-weight:600;color:var(--muted)}
+.bk-step{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--sage);color:#fff;font-size:.64rem;font-weight:800;line-height:1}
+.bk-req{font-style:normal;color:var(--bkc-err);margin-left:-3px}
 
-.resv-side{display:flex;flex-direction:column;gap:10px}
-.rs-card{
-  display:flex;align-items:center;gap:12px;padding:14px 16px;
-  background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);
-  transition:transform .16s ease;
+/* 달력 */
+.cal-side{min-width:0}
+.qd-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.qd-chip{
+  display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 11px;
+  border-radius:13px;border:1px solid var(--line);background:#fff;
+  font-size:.82rem;font-weight:800;color:var(--ink-2);line-height:1.25;text-align:left;cursor:pointer;
+  transition:border-color .15s ease,background .15s ease,color .15s ease;
 }
+.qd-chip small{font-size:.66rem;font-weight:600;color:var(--muted)}
+.qd-chip:hover{border-color:var(--sage-line);background:var(--sage-soft)}
+.qd-chip.is-on{background:var(--sage);border-color:var(--sage);color:#fff}
+.qd-chip.is-on small{color:rgba(255,255,255,.86)}
+.cal-box{border:1px solid var(--line);border-radius:18px;padding:12px 12px 10px;background:#fdfcf9;transition:border-color .15s ease,box-shadow .15s ease}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.cal-head b{font-family:var(--bkc-serif);font-size:1.12rem;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.cal-nav{flex:none;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink-2);cursor:pointer;padding:0;transition:border-color .15s ease,color .15s ease}
+.cal-nav:hover:not(:disabled){border-color:var(--sage);color:var(--sage-deep)}
+.cal-nav:disabled{opacity:.32;cursor:not-allowed}
+.cal-nav svg{width:15px;height:15px}
+.cal-next svg{transform:rotate(180deg)}
+.cal-dow{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:.68rem;font-weight:700;color:var(--muted);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.cal-dow span:first-child{color:var(--bkc-err)}
+.cal-dow span:last-child{color:var(--sage)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding-top:7px}
+.cal-day{aspect-ratio:1/1;min-height:36px;border:1px solid transparent;border-radius:50%;background:transparent;font-size:.83rem;font-weight:600;color:var(--ink-2);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.cal-day:hover:not(:disabled){background:var(--sage-soft);border-color:var(--sage-line)}
+.cal-day:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.cal-day:disabled{color:rgba(130,138,130,.38);cursor:not-allowed}
+.cal-day.is-sun{color:var(--bkc-err)}
+.cal-day.is-sun:disabled{color:rgba(194,85,60,.3)}
+.cal-day.today{border-color:var(--sage);font-weight:800}
+.cal-day.sel,.cal-day.sel:hover{background:var(--sage);border-color:var(--sage);color:#fff;font-weight:800}
+.cal-day.is-empty{visibility:hidden;cursor:default}
+.cal-note{display:flex;gap:6px;align-items:flex-start;margin:9px 0 0;font-size:.72rem;color:var(--muted);line-height:1.55}
+.cal-note svg{width:13px;height:13px;flex:none;margin-top:2px;color:var(--sage)}
+.bk-summary{margin-top:11px;padding:11px 14px;border-radius:14px;border:1px dashed var(--sage-line);background:var(--sage-soft)}
+.bk-summary .bs-label{display:block;font-size:.6rem;font-weight:800;letter-spacing:.14em;color:var(--sage-deep);text-transform:uppercase}
+.bk-summary b{display:block;margin-top:3px;font-size:.9rem;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.bk-summary .bs-time{display:block;margin-top:2px;font-size:.73rem;color:var(--ink-2);line-height:1.45}
+.cal-side.is-invalid .cal-box{border-color:var(--bkc-err);box-shadow:0 0 0 3px var(--bkc-err-soft)}
+.cal-side.is-invalid .bk-summary{border-color:var(--bkc-err);background:var(--bkc-err-soft)}
+
+/* 입력 항목 */
+.book-side{min-width:0}
+.bk-field{margin:0 0 13px}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px}
+.slot{border:1px solid var(--line);border-radius:11px;background:#fdfcf9;padding:10px 4px;font-size:.79rem;font-weight:700;color:var(--ink-2);line-height:1.2;white-space:nowrap;cursor:pointer;transition:border-color .15s ease,background .15s ease,color .15s ease}
+.slot:hover{border-color:var(--sage);background:var(--sage-soft)}
+.slot[aria-pressed="true"]{background:var(--sage);border-color:var(--sage);color:#fff}
+.slot-note{margin:6px 0 0;font-size:.7rem;color:var(--muted);line-height:1.5}
+.bk-chips{display:flex;flex-wrap:wrap;gap:6px}
+.bk-chip{display:inline-flex;align-items:center;padding:9px 13px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:.8rem;font-weight:700;color:var(--ink-2);line-height:1.3;text-align:left;cursor:pointer;transition:border-color .15s ease,background .15s ease,color .15s ease}
+.bk-chip:hover{border-color:var(--sage);background:var(--sage-soft)}
+.bk-chip.is-on{background:var(--sage);border-color:var(--sage);color:#fff}
+.bk-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bk-input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:#fdfcf9;font:inherit;font-size:.9rem;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;-webkit-appearance:none;appearance:none}
+.bk-input::placeholder{color:var(--muted);opacity:.72}
+.bk-input:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px var(--sage-soft)}
+.bk-input.is-invalid{border-color:var(--bkc-err);background:var(--bkc-err-soft)}
+.bk-input.is-invalid:focus{box-shadow:0 0 0 3px rgba(194,85,60,.16)}
+.bk-textarea{min-height:84px;resize:vertical;line-height:1.65}
+.bk-err{display:flex;align-items:center;gap:5px;margin:7px 0 0;font-size:.74rem;font-weight:700;color:var(--bkc-err);line-height:1.45}
+.bk-err::before{content:"!";flex:none;display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--bkc-err);color:#fff;font-size:.62rem;font-weight:800;line-height:1}
+.bk-submit{width:100%;margin-top:3px;padding:15px 16px;border-radius:16px;font-size:.94rem}
+.form-note{margin:10px 0 0;font-size:.72rem;color:var(--muted);line-height:1.6;text-align:center}
+
+/* 확인 카드 (bookResult) */
+.form-result{display:none;grid-column:1/-1;min-width:0}
+.form-result.on{display:block}
+.bk-done{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.bk-done-ico{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sage-soft);border:1px solid var(--sage-line);color:var(--sage-deep)}
+.bk-done-ico svg{width:21px;height:21px}
+.bk-done-title{margin:0;font-family:var(--bkc-serif);font-size:1.2rem;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.35}
+.bk-done-sub{margin:3px 0 0;font-size:.81rem;color:var(--muted)}
+.bk-table{width:100%;border-collapse:collapse;margin:0 0 16px;border-top:2px solid var(--sage);border-bottom:1px solid var(--sage-line);background:#fdfcf9}
+.bk-table th,.bk-table td{padding:11px 14px;font-size:.85rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.5;overflow-wrap:anywhere}
+.bk-table tr:last-child th,.bk-table tr:last-child td{border-bottom:0}
+.bk-table th{width:112px;font-size:.78rem;font-weight:700;color:var(--sage-deep);background:var(--sage-soft);white-space:nowrap}
+.bk-table td{font-weight:600;color:var(--ink)}
+#rvMemo{white-space:pre-wrap}
+.res-btns{display:grid;gap:8px}
+.res-btns.main{grid-template-columns:1.3fr 1fr}
+.res-btns.sub{grid-template-columns:1fr 1fr;margin-top:8px}
+.res-btns .btn{width:100%;min-height:50px;border-radius:14px;font-size:.86rem;padding:10px 12px;white-space:normal;line-height:1.3}
+.res-btns.sub .btn{min-height:44px;font-size:.8rem;border-radius:12px}
+.bk-ok-note{margin:12px 0 0;font-size:.74rem;color:var(--muted);line-height:1.65;text-align:center}
+.bk-ok-note b{color:var(--ink-2)}
+
+/* 옆 카드 (전화·문자·위치·예약제) */
+.resv-side{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px;align-items:stretch}
+.rs-card{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);transition:transform .16s ease}
 a.rs-card:hover{transform:translateY(-2px)}
 .rs-ico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--sage-soft);color:var(--sage-deep)}
 .rs-ico svg{width:20px;height:20px}
@@ -646,20 +706,26 @@ a.rs-card:hover{transform:translateY(-2px)}
 .rs-map-btns .btn{flex:1;font-size:.78rem;padding:9px 8px;border-radius:12px;border:1px solid var(--line);color:var(--ink-2);gap:5px}
 .rs-map-btns .btn:hover{border-color:var(--sage-line);background:var(--sage-soft)}
 .rs-map-btns svg{width:14px;height:14px}
-.rs-trust{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:18px;background:var(--sage-soft);border:1px solid var(--sage-line)}
+.rs-trust{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:14px 16px;border-radius:18px;background:var(--sage-soft);border:1px solid var(--sage-line)}
 .rs-trust p{margin:0;font-size:.77rem;color:var(--ink-2);line-height:1.55}
 .trust-badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;color:var(--sage-deep)}
 .trust-badge svg{width:15px;height:15px}
 .reserve-note{margin:18px 0 0;font-size:.74rem;color:var(--muted);text-align:center;line-height:1.65}
 
-@media (max-width:900px){
-  .resv-grid{grid-template-columns:1fr}
-  .sms-form{padding:20px 16px 16px;border-radius:22px}
+@media (max-width:1000px){
+  .resv-side{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (max-width:480px){
-  .sf-row{grid-template-columns:1fr}
-  .sf-actions{grid-template-columns:1fr}
-  .sf-to{align-items:flex-start}
+@media (max-width:900px){
+  .bk-card{grid-template-columns:1fr;gap:20px;padding:18px 16px 16px;border-radius:24px}
+  .res-btns.main{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .resv-side{grid-template-columns:1fr}
+  .bk-row{grid-template-columns:1fr}
+  .bk-table th{width:86px;padding:10px 9px;font-size:.71rem}
+  .bk-table td{padding:10px 11px;font-size:.81rem}
+  .qd-chip{padding:8px 9px;font-size:.78rem}
+  .bk-chip{padding:8px 11px;font-size:.77rem}
 }
 
 /* =========================================================
@@ -769,6 +835,8 @@ a.rs-card:hover{transform:translateY(-2px)}
 <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
 <symbol id="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></symbol>
 </defs></svg>
 
 <!-- ===================== HEADER ===================== -->
@@ -1303,104 +1371,160 @@ a.rs-card:hover{transform:translateY(-2px)}
     <div class="reserve-head">
       <p class="kicker">07 · 방문예약</p>
       <h2 class="title">문자 한 통이면, <span class="hl">예약 끝</span></h2>
-      <p class="lead">날짜와 시간만 고르면 문자가 완성돼요.</p>
+      <p class="lead">방문 희망일·시간·예산대를 고르고 내용을 확인하면 직영 문자로 바로 보낼 수 있어요.</p>
     </div>
 
-    <div class="resv-grid">
-      <form class="sms-form" id="smsForm" novalidate>
-        <div class="sf-head">
-          <div>
-            <p class="sf-kicker">TEXT RESERVATION</p>
-            <h3 class="sf-title">직영 문자 예약</h3>
+    <div class="bk-card" id="bookingCard">
+      <div id="bookFields" class="bk-fields">
+        <div class="cal-side" id="calSide">
+          <p class="bk-legend" id="legDate"><span class="bk-step" aria-hidden="true">1</span>방문 희망일 <em class="bk-req" aria-hidden="true">*</em></p>
+          <div class="qd-row" role="group" aria-label="빠른 날짜 선택">
+            <button type="button" class="qd-chip" data-quick-date="today" aria-pressed="false"><span>오늘</span><small data-qcd-sub>12/22 (화)</small></button>
+            <button type="button" class="qd-chip" data-quick-date="tomorrow" aria-pressed="false"><span>내일</span><small data-qcd-sub>12/23 (수)</small></button>
+            <button type="button" class="qd-chip" data-quick-date="weekend" aria-pressed="false"><span>이번 주말</span><small data-qcd-sub>12/26 (토)</small></button>
           </div>
-          <p class="sf-to"><small>받는 번호</small><b>직영 문자 예약 <span data-sms-display>010-5533-4663</span></b></p>
+          <div class="cal-box" id="calBox">
+            <div class="cal-head">
+              <button type="button" class="cal-nav cal-prev" id="calPrev" aria-label="이전 달"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+              <b id="calTitle" aria-live="polite">2026. 12</b>
+              <button type="button" class="cal-nav cal-next" id="calNext" aria-label="다음 달"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+            </div>
+            <div class="cal-dow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+            <div class="cal-grid" id="calGrid" role="group" aria-label="방문 희망일 달력"></div>
+          </div>
+          <p class="cal-note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>지난 날짜는 선택할 수 없어요. 일요일 방문은 전화로 확인해 주세요.</span></p>
+          <div class="bk-summary" id="bkSummary" aria-live="polite">
+            <span class="bs-label">선택한 일정</span>
+            <b id="bsDate">날짜를 선택해 주세요</b>
+            <span class="bs-time" id="bsTime">시간대 미선택 · “시간 협의”로 전달돼요</span>
+          </div>
+          <p class="bk-err" id="errDate" role="alert" hidden>방문 희망일을 선택해 주세요.</p>
         </div>
 
-        <div class="sf-field" role="group" aria-labelledby="sfLegDate">
-          <p class="sf-legend" id="sfLegDate"><span class="sf-step">1</span>방문 희망일</p>
-          <div class="sf-chips">
-            <button type="button" class="sf-chip sf-chip-date" data-quick-date="today" aria-pressed="false"><span>오늘</span><small data-qcd-sub>12/22 (화)</small></button>
-            <button type="button" class="sf-chip sf-chip-date" data-quick-date="tomorrow" aria-pressed="false"><span>내일</span><small data-qcd-sub>12/23 (수)</small></button>
-            <button type="button" class="sf-chip sf-chip-date" data-quick-date="weekend" aria-pressed="false"><span>이번 주말</span><small data-qcd-sub>12/26 (토)</small></button>
+        <div class="book-side">
+          <div class="bk-field">
+            <p class="bk-legend" id="legTime"><span class="bk-step" aria-hidden="true">2</span>희망 시간대</p>
+            <div class="slots" id="slots" role="group" aria-labelledby="legTime">
+              <button type="button" class="slot" data-time="10:00" aria-pressed="false">10:00</button>
+              <button type="button" class="slot" data-time="11:00" aria-pressed="false">11:00</button>
+              <button type="button" class="slot" data-time="13:00" aria-pressed="false">13:00</button>
+              <button type="button" class="slot" data-time="14:00" aria-pressed="false">14:00</button>
+              <button type="button" class="slot" data-time="15:00" aria-pressed="false">15:00</button>
+              <button type="button" class="slot" data-time="16:00" aria-pressed="false">16:00</button>
+              <button type="button" class="slot" data-time="시간 협의" aria-pressed="false">시간 협의</button>
+            </div>
+            <p class="slot-note">시간대를 고르지 않으면 “시간 협의”로 전달돼요.</p>
           </div>
-          <label class="sf-date-label" for="smsDate"><svg aria-hidden="true"><use href="#i-calendar"/></svg>다른 날짜 직접 선택</label>
-          <input class="sf-input" id="smsDate" name="visitDate" type="date">
-        </div>
 
-        <div class="sf-field" role="group" aria-labelledby="sfLegTime">
-          <p class="sf-legend" id="sfLegTime"><span class="sf-step">2</span>희망 시간대</p>
-          <div class="sf-chips">
-            <button type="button" class="sf-chip" data-time="오전 10~12시" aria-pressed="false">오전 10~12시</button>
-            <button type="button" class="sf-chip" data-time="오후 1~3시" aria-pressed="false">오후 1~3시</button>
-            <button type="button" class="sf-chip" data-time="오후 3~5시" aria-pressed="false">오후 3~5시</button>
-            <button type="button" class="sf-chip" data-time="협의" aria-pressed="false">협의</button>
+          <div class="bk-field">
+            <p class="bk-legend" id="legBudget"><span class="bk-step" aria-hidden="true">3</span>희망 예산대 <small>선택</small></p>
+            <div class="bk-chips" role="group" aria-labelledby="legBudget">
+              <button type="button" class="bk-chip" data-budget="3억 원대" aria-pressed="false">3억 원대</button>
+              <button type="button" class="bk-chip" data-budget="4억 원대" aria-pressed="false">4억 원대</button>
+              <button type="button" class="bk-chip" data-budget="5억 원대 이상" aria-pressed="false">5억 원대 이상</button>
+              <button type="button" class="bk-chip" data-budget="상담 후 결정" aria-pressed="false">상담 후 결정</button>
+            </div>
           </div>
-        </div>
 
-        <div class="sf-field" role="group" aria-labelledby="sfLegInterest">
-          <p class="sf-legend" id="sfLegInterest"><span class="sf-step">3</span>관심 구성 <small>선택</small></p>
-          <div class="sf-chips">
-            <button type="button" class="sf-chip" data-interest="1차 11세대 루나17·아모라10" aria-pressed="false">1차 11세대 루나17·아모라10</button>
-            <button type="button" class="sf-chip" data-interest="2층형 39평" aria-pressed="false">2층형 39평</button>
-            <button type="button" class="sf-chip" data-interest="기타 상담" aria-pressed="false">기타 상담</button>
+          <div class="bk-field">
+            <p class="bk-legend" id="legInterest"><span class="bk-step" aria-hidden="true">4</span>관심 구성 / 목적 <small>선택</small></p>
+            <div class="bk-chips" role="group" aria-labelledby="legInterest">
+              <button type="button" class="bk-chip" data-interest="토지 포함 3억대·대지 100~150평 상담" aria-pressed="false">토지 포함 3억대·대지 100~150평 상담</button>
+              <button type="button" class="bk-chip" data-interest="10~39평 맞춤 설계" aria-pressed="false">10~39평 맞춤 설계</button>
+              <button type="button" class="bk-chip" data-interest="1차 11세대 우선 분양 현장 투어" aria-pressed="false">1차 11세대 우선 분양 현장 투어</button>
+              <button type="button" class="bk-chip" data-interest="자금·대출 상담" aria-pressed="false">자금·대출 상담</button>
+              <button type="button" class="bk-chip" data-interest="기타 문의" aria-pressed="false">기타 문의</button>
+            </div>
           </div>
-        </div>
 
-        <div class="sf-row">
-          <div class="sf-fieldline">
-            <label class="sf-legend" for="smsName"><span class="sf-step">4</span>성함 <small>선택</small></label>
-            <input class="sf-input" id="smsName" name="name" type="text" autocomplete="name" placeholder="홍길동" maxlength="20">
+          <div class="bk-row">
+            <div class="bk-field">
+              <label class="bk-legend" for="bkName"><span class="bk-step" aria-hidden="true">5</span>성함 <em class="bk-req" aria-hidden="true">*</em></label>
+              <input class="bk-input" id="bkName" name="name" type="text" autocomplete="name" placeholder="홍길동" maxlength="20">
+              <p class="bk-err" id="errName" role="alert" hidden>성함을 입력해 주세요.</p>
+            </div>
+            <div class="bk-field">
+              <label class="bk-legend" for="bkPhone"><span class="bk-step" aria-hidden="true">6</span>연락처 <em class="bk-req" aria-hidden="true">*</em></label>
+              <input class="bk-input" id="bkPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">
+              <p class="bk-err" id="errPhone" role="alert" hidden>연락처를 입력해 주세요.</p>
+            </div>
           </div>
-          <div class="sf-fieldline">
-            <label class="sf-legend" for="smsPhone"><span class="sf-step">5</span>연락처 <small>선택</small></label>
-            <input class="sf-input" id="smsPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="20">
+
+          <div class="bk-field">
+            <label class="bk-legend" for="bkMemo"><span class="bk-step" aria-hidden="true">7</span>추가 요청 / 메모 <small>선택</small></label>
+            <textarea class="bk-input bk-textarea" id="bkMemo" name="memo" rows="3" maxlength="300" placeholder="예: 성인 2명·아이 1명 동반, 주차 문의드려요"></textarea>
           </div>
-        </div>
 
-        <div class="sf-preview">
-          <p class="sf-preview-cap"><svg aria-hidden="true"><use href="#i-sms"/></svg>보낼 문자 미리보기<small>· 자동 완성</small></p>
-          <pre class="sf-preview-body" id="smsPreview" aria-live="polite"></pre>
-        </div>
-
-        <div class="sf-actions">
-          <a class="btn btn-sage sf-send" id="smsOpen" data-sms-link href="sms:01055334663" aria-label="직영 문자 예약 010-5533-4663으로 문자 앱 열기">
-            <svg aria-hidden="true"><use href="#i-sms"/></svg>문자 앱으로 보내기
-          </a>
-          <button class="btn btn-soft" id="smsCopy" type="button">
-            <svg aria-hidden="true"><use href="#i-copy"/></svg>문자 내용 복사
+          <button class="btn btn-sage bk-submit" type="button" id="bookSubmit">
+            <svg aria-hidden="true"><use href="#i-calendar"/></svg>예약 내용 확인하고 접수하기
           </button>
+          <p class="form-note">확정은 담당자 확인 후 문자·전화로 안내드려요. 입력하신 내용은 사이트에 저장되지 않아요.</p>
         </div>
-        <p class="sf-note" id="smsCopyNote">문자 앱이 열리면 내용을 확인하고 <b>보내기</b>만 누르시면 돼요. PC에서 안 열리면 <b>문자 내용 복사</b>로 붙여넣어 주세요. 사이트에는 저장되지 않아요.</p>
-      </form>
+      </div>
 
-      <aside class="resv-side">
-        <a class="rs-card" href="tel:0319425004" data-tel-link>
-          <span class="rs-ico" aria-hidden="true"><svg><use href="#i-phone"/></svg></span>
-          <span class="rs-txt"><small>전화 상담</small><b data-tel-display>031-942-5004</b></span>
-          <span class="rs-go" aria-hidden="true">전화 걸기</span>
-        </a>
-        <a class="rs-card" href="sms:01055334663" data-sms-link>
-          <span class="rs-ico" aria-hidden="true"><svg><use href="#i-sms"/></svg></span>
-          <span class="rs-txt"><small>직영 문자 예약</small><b data-sms-display>010-5533-4663</b></span>
-          <span class="rs-go" aria-hidden="true">문자 보내기</span>
-        </a>
-        <div class="rs-card rs-map">
-          <span class="rs-ico" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>
-          <span class="rs-txt"><small>현장 위치</small><b>파주시 월롱면 위전리 44-39번지 외</b></span>
-          <span class="rs-map-btns">
-            <a class="btn" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%8C%8C%EC%A3%BC%EC%8B%9C%20%EC%9B%94%EB%A1%B1%EB%A9%B4%20%EC%9C%84%EC%A0%84%EB%A6%AC%2044-39" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>네이버지도</a>
-            <a class="btn" href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%8C%8C%EC%A3%BC%EC%8B%9C%20%EC%9B%94%EB%A1%B1%EB%A9%B4%20%EC%9C%84%EC%A0%84%EB%A6%AC%2044-39" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>카카오맵</a>
-          </span>
+      <div class="form-result" id="bookResult" aria-live="polite">
+        <div class="bk-done">
+          <span class="bk-done-ico" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+          <div>
+            <p class="bk-done-title">예약 내용을 확인해 주세요</p>
+            <p class="bk-done-sub">아래 내용으로 직영 문자 예약을 보내드릴게요. 문자 앱이 열리면 그대로 전송해 주세요.</p>
+          </div>
         </div>
-        <div class="rs-trust">
-          <span class="trust-badge"><svg aria-hidden="true"><use href="#i-calendar"/></svg>100% 사전예약제</span>
-          <p>방문 전 전화 또는 문자로 일정을 남겨 주세요.</p>
+        <table class="bk-table">
+          <caption class="sr-only">방문 예약 신청 내용 요약</caption>
+          <tbody>
+            <tr><th scope="row">현장</th><td id="rvSite">아리아 타운하우스 · 파주 월롱면 위전리 44-39번지 외</td></tr>
+            <tr><th scope="row">방문 희망일</th><td id="rvDate">-</td></tr>
+            <tr><th scope="row">희망 시간</th><td id="rvTime">-</td></tr>
+            <tr><th scope="row">희망 예산대</th><td id="rvBudget">-</td></tr>
+            <tr><th scope="row">관심 구성</th><td id="rvInterest">-</td></tr>
+            <tr><th scope="row">성함</th><td id="rvName">-</td></tr>
+            <tr><th scope="row">연락처</th><td id="rvPhone">-</td></tr>
+            <tr><th scope="row">추가 요청</th><td id="rvMemo">-</td></tr>
+          </tbody>
+        </table>
+        <pre id="bookText" class="sr-only" aria-hidden="true"></pre>
+
+        <div class="res-btns main">
+          <a class="btn btn-sage" id="bookSms" href="sms:01055334663"><svg aria-hidden="true"><use href="#i-sms"/></svg>직영 문자(010-5533-4663)로 바로 보내기</a>
+          <a class="btn btn-line" id="bookTel" href="tel:0319425004" data-tel-link><svg aria-hidden="true"><use href="#i-phone"/></svg>전화 상담 031-942-5004</a>
         </div>
-      </aside>
+        <div class="res-btns sub">
+          <button class="btn btn-soft" id="bookCopy" type="button"><svg aria-hidden="true"><use href="#i-copy"/></svg>예약 내용 복사하기</button>
+          <button class="btn btn-soft" id="bookBack" type="button"><svg aria-hidden="true"><use href="#i-chev"/></svg>다시 수정하기</button>
+        </div>
+        <p class="bk-ok-note">확정은 담당자 확인 후 문자·전화로 안내드려요. 문자가 어려우시면 <b>전화 상담 031-942-5004</b>로 연락 주셔도 돼요.</p>
+      </div>
+    </div>
+
+    <div class="resv-side">
+      <a class="rs-card" href="tel:0319425004" data-tel-link>
+        <span class="rs-ico" aria-hidden="true"><svg><use href="#i-phone"/></svg></span>
+        <span class="rs-txt"><small>전화 상담</small><b data-tel-display>031-942-5004</b></span>
+        <span class="rs-go" aria-hidden="true">전화 걸기</span>
+      </a>
+      <a class="rs-card" href="sms:01055334663" data-sms-link>
+        <span class="rs-ico" aria-hidden="true"><svg><use href="#i-sms"/></svg></span>
+        <span class="rs-txt"><small>직영 문자 예약</small><b data-sms-display>010-5533-4663</b></span>
+        <span class="rs-go" aria-hidden="true">문자 보내기</span>
+      </a>
+      <div class="rs-card rs-map">
+        <span class="rs-ico" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>
+        <span class="rs-txt"><small>현장 위치</small><b>파주시 월롱면 위전리 44-39번지 외</b></span>
+        <span class="rs-map-btns">
+          <a class="btn" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%8C%8C%EC%A3%BC%EC%8B%9C%20%EC%9B%94%EB%A1%B1%EB%A9%B4%20%EC%9C%84%EC%A0%84%EB%A6%AC%2044-39" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>네이버지도</a>
+          <a class="btn" href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%8C%8C%EC%A3%BC%EC%8B%9C%20%EC%9B%94%EB%A1%B1%EB%A9%B4%20%EC%9C%84%EC%A0%84%EB%A6%AC%2044-39" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>카카오맵</a>
+        </span>
+      </div>
+      <div class="rs-trust">
+        <span class="trust-badge"><svg aria-hidden="true"><use href="#i-calendar"/></svg>100% 사전예약제</span>
+        <p>방문 전 전화 또는 문자로 일정을 남겨 주세요.</p>
+      </div>
     </div>
 
     <p class="reserve-note">표시된 금액·면적·거리·구성은 상담 시점 기준이며, 사업 진행과 인허가에 따라 달라질 수 있습니다. 2차 25세대는 확장 예정 단계로 분양 일정과 세부 구성은 확정되지 않았습니다.</p>
   </div>
+</section>
 </section>
 
 </main>
@@ -1587,25 +1711,45 @@ a.rs-card:hover{transform:translateY(-2px)}
     toastTimer = setTimeout(function () { el.classList.remove('is-on'); }, 3000);
   }
 
-  /* ---------- 문자 방문예약 ---------- */
-  var SMS_DEFAULT_TIME = '협의';
-  var SMS_DEFAULT_INTEREST = '전체 상담';
-  var sms = {
-    preview: null, dateInput: null, nameInput: null, phoneInput: null,
-    copyBtn: null, quickButtons: [], timeButtons: [], interestButtons: [],
-    time: '', interest: ''
+  /* ---------- 방문예약 폼 (달력 · 단계 입력 → 확인 카드 → 문자) ---------- */
+  var DEFAULT_TIME = '시간 협의';
+  var DEFAULT_BUDGET = '상담 후 결정';
+  var DEFAULT_INTEREST = '전체 상담';
+  var SITE_LABEL = '아리아 타운하우스 · 파주 월롱면 위전리 44-39번지 외';
+
+  var bk = {
+    today: null, view: null, selected: null, time: '', budget: '', interest: '',
+    fields: null, result: null, card: null, calSide: null, calGrid: null, calTitle: null,
+    calPrev: null, calNext: null, bsDate: null, bsTime: null,
+    quickButtons: [], slots: [], budgetButtons: [], interestButtons: [],
+    nameInput: null, phoneInput: null, memoInput: null,
+    submit: null, back: null, copy: null, sms: null, text: null
   };
 
+  function visitSummary() {
+    return {
+      site: SITE_LABEL,
+      date: bk.selected ? fmtLong(bk.selected) : '협의 가능',
+      time: bk.time || DEFAULT_TIME,
+      budget: bk.budget || DEFAULT_BUDGET,
+      interest: bk.interest || DEFAULT_INTEREST,
+      name: bk.nameInput ? String(bk.nameInput.value || '').trim() : '',
+      phone: bk.phoneInput ? String(bk.phoneInput.value || '').trim() : '',
+      memo: bk.memoInput ? String(bk.memoInput.value || '').trim() : ''
+    };
+  }
+
   function currentMessage() {
-    var lines = ['[아리아 타운하우스 방문예약 문의]'];
-    var d = sms.dateInput ? fromISO(sms.dateInput.value) : null;
-    var name = sms.nameInput ? String(sms.nameInput.value || '').trim() : '';
-    var phone = sms.phoneInput ? String(sms.phoneInput.value || '').trim() : '';
-    lines.push('방문 희망일: ' + (d ? fmtLong(d) : '협의 가능'));
-    lines.push('시간대: ' + (sms.time || SMS_DEFAULT_TIME));
-    lines.push('관심 구성: ' + (sms.interest || SMS_DEFAULT_INTEREST));
-    if (name) lines.push('성함: ' + name);
-    if (phone) lines.push('연락처: ' + phone);
+    var s = visitSummary();
+    var lines = ['[아리아 타운하우스 방문예약]'];
+    lines.push('현장: ' + s.site);
+    lines.push('방문 희망일: ' + s.date);
+    lines.push('희망 시간: ' + s.time);
+    lines.push('희망 예산대: ' + s.budget);
+    lines.push('관심 구성: ' + s.interest);
+    lines.push('성함: ' + (s.name || '미입력'));
+    lines.push('연락처: ' + (s.phone || '미입력'));
+    if (s.memo) lines.push('추가 요청: ' + s.memo.replace(/\r?\n/g, ' / '));
     return lines.join('\n');
   }
 
@@ -1616,27 +1760,137 @@ a.rs-card:hover{transform:translateY(-2px)}
     return 'sms:' + CONFIG.SMS_NUMBER + (ios ? '&body=' : '?body=') + encodeURIComponent(body);
   }
 
-  function refreshSms() {
-    var msg = currentMessage();
-    if (sms.preview) sms.preview.textContent = msg;
-    var href = buildSmsHref(msg);
-    toArray(document.querySelectorAll('a[data-sms-link]')).forEach(function (a) { a.setAttribute('href', href); });
-    var iso = sms.dateInput ? sms.dateInput.value : '';
-    sms.quickButtons.forEach(function (b) {
+  /* ----- 달력 ----- */
+  function renderCal() {
+    if (!bk.calGrid) return;
+    var y = bk.view.getFullYear(), m = bk.view.getMonth();
+    bk.calTitle.textContent = y + '. ' + (m + 1);
+    bk.calGrid.innerHTML = '';
+    var first = new Date(y, m, 1);
+    var days = new Date(y, m + 1, 0).getDate();
+    var i, d;
+    for (i = 0; i < first.getDay(); i++) {
+      var empty = document.createElement('span');
+      empty.className = 'cal-day is-empty';
+      empty.setAttribute('aria-hidden', 'true');
+      bk.calGrid.appendChild(empty);
+    }
+    for (d = 1; d <= days; d++) {
+      (function (day) {
+        var date = new Date(y, m, day);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cal-day' + (date.getDay() === 0 ? ' is-sun' : '');
+        btn.textContent = day;
+        btn.setAttribute('data-date', toISO(date));
+        if (date.getTime() === bk.today.getTime()) btn.classList.add('today');
+        if (date < bk.today) btn.disabled = true;
+        var sel = !!(bk.selected && date.getTime() === bk.selected.getTime());
+        if (sel) btn.classList.add('sel');
+        btn.setAttribute('aria-pressed', sel ? 'true' : 'false');
+        btn.setAttribute('aria-label', fmtLong(date) + (date < bk.today ? ' (지난 날짜)' : (sel ? ' 선택됨' : ' 선택')));
+        btn.addEventListener('click', function () { pickDate(date); });
+        bk.calGrid.appendChild(btn);
+      })(d);
+    }
+    bk.calPrev.disabled = (y === bk.today.getFullYear() && m === bk.today.getMonth());
+  }
+
+  function pickDate(date) {
+    bk.selected = date;
+    clearDateError();
+    renderCal();
+    refreshBooking();
+  }
+
+  function refreshBooking() {
+    var iso = bk.selected ? toISO(bk.selected) : '';
+    if (bk.bsDate) bk.bsDate.textContent = bk.selected ? fmtLong(bk.selected) : '날짜를 선택해 주세요';
+    if (bk.bsTime) bk.bsTime.textContent = bk.time ? ('희망 시간 ' + bk.time) : '시간대 미선택 · “시간 협의”로 전달돼요';
+    bk.quickButtons.forEach(function (b) {
       var on = !!iso && b.getAttribute('data-date') === iso;
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    sms.timeButtons.forEach(function (b) {
-      var on = !!sms.time && b.getAttribute('data-time') === sms.time;
+    bk.slots.forEach(function (b) {
+      var on = !!bk.time && b.getAttribute('data-time') === bk.time;
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    sms.interestButtons.forEach(function (b) {
-      var on = !!sms.interest && b.getAttribute('data-interest') === sms.interest;
+    bk.budgetButtons.forEach(function (b) {
+      var on = !!bk.budget && b.getAttribute('data-budget') === bk.budget;
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    bk.interestButtons.forEach(function (b) {
+      var on = !!bk.interest && b.getAttribute('data-interest') === bk.interest;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var href = buildSmsHref(currentMessage());
+    toArray(document.querySelectorAll('a[data-sms-link]')).forEach(function (a) { a.setAttribute('href', href); });
+    if (bk.sms) bk.sms.setAttribute('href', href);
+  }
+
+  /* ----- 검증 ----- */
+  function setInvalid(el, on) { if (el) el.classList.toggle('is-invalid', !!on); }
+  function showErr(id, on) { var el = document.getElementById(id); if (el) el.hidden = !on; }
+  function clearDateError() {
+    if (bk.calSide) bk.calSide.classList.remove('is-invalid');
+    showErr('errDate', false);
+  }
+  function clearNameError() { setInvalid(bk.nameInput, false); showErr('errName', false); }
+  function clearPhoneError() { setInvalid(bk.phoneInput, false); showErr('errPhone', false); }
+
+  function isPhoneLike(v) {
+    return /^(01[016789]|0[2-9][0-9]?)-?[0-9]{3,4}-?[0-9]{4}$/.test(String(v || '').replace(/\s+/g, ''));
+  }
+
+  function validateBooking() {
+    var okDate = !!bk.selected;
+    var nameVal = bk.nameInput ? bk.nameInput.value.trim() : '';
+    var phoneVal = bk.phoneInput ? bk.phoneInput.value.trim() : '';
+    var okName = nameVal.length > 0;
+    var okPhone = isPhoneLike(phoneVal);
+
+    if (bk.calSide) bk.calSide.classList.toggle('is-invalid', !okDate);
+    showErr('errDate', !okDate);
+    setInvalid(bk.nameInput, !okName);
+    showErr('errName', !okName);
+    setInvalid(bk.phoneInput, !okPhone);
+    var errPhone = document.getElementById('errPhone');
+    if (errPhone) {
+      errPhone.textContent = phoneVal
+        ? '연락처 형식을 확인해 주세요. (예: 010-1234-5678)'
+        : '연락처를 입력해 주세요. (예: 010-1234-5678)';
+    }
+    showErr('errPhone', !okPhone);
+    return { date: okDate, name: okName, phone: okPhone, ok: okDate && okName && okPhone };
+  }
+
+  /* ----- 확인 카드 전환 ----- */
+  function openResult() {
+    var s = visitSummary();
+    var map = {
+      rvSite: s.site, rvDate: s.date, rvTime: s.time, rvBudget: s.budget,
+      rvInterest: s.interest, rvName: s.name, rvPhone: s.phone, rvMemo: s.memo || '없음'
+    };
+    Object.keys(map).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = map[id];
+    });
+    var text = currentMessage();
+    if (bk.text) bk.text.textContent = text;
+    if (bk.sms) bk.sms.setAttribute('href', buildSmsHref(text));
+    if (bk.fields) bk.fields.style.display = 'none';
+    if (bk.result) bk.result.classList.add('on');
+    if (bk.card && bk.card.scrollIntoView) bk.card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function closeResult() {
+    if (bk.result) bk.result.classList.remove('on');
+    if (bk.fields) bk.fields.style.display = 'contents';
+    if (bk.card && bk.card.scrollIntoView) bk.card.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function legacyCopy(text) {
@@ -1656,67 +1910,149 @@ a.rs-card:hover{transform:translateY(-2px)}
     } catch (err) { return false; }
   }
 
-  function initSms() {
-    sms.preview = document.getElementById('smsPreview');
-    sms.dateInput = document.getElementById('smsDate');
-    sms.nameInput = document.getElementById('smsName');
-    sms.phoneInput = document.getElementById('smsPhone');
-    sms.copyBtn = document.getElementById('smsCopy');
+  function initBooking() {
+    bk.fields = document.getElementById('bookFields');
+    if (!bk.fields) return;
+    bk.result = document.getElementById('bookResult');
+    bk.card = document.getElementById('bookingCard');
+    bk.calSide = document.getElementById('calSide');
+    bk.calGrid = document.getElementById('calGrid');
+    bk.calTitle = document.getElementById('calTitle');
+    bk.calPrev = document.getElementById('calPrev');
+    bk.calNext = document.getElementById('calNext');
+    bk.bsDate = document.getElementById('bsDate');
+    bk.bsTime = document.getElementById('bsTime');
+    bk.nameInput = document.getElementById('bkName');
+    bk.phoneInput = document.getElementById('bkPhone');
+    bk.memoInput = document.getElementById('bkMemo');
+    bk.submit = document.getElementById('bookSubmit');
+    bk.back = document.getElementById('bookBack');
+    bk.copy = document.getElementById('bookCopy');
+    bk.sms = document.getElementById('bookSms');
+    bk.text = document.getElementById('bookText');
 
-    var today = startOfDay(new Date());
-    var dates = { today: today, tomorrow: addDays(today, 1), weekend: weekendOf(today) };
+    bk.today = startOfDay(new Date());
+    bk.view = new Date(bk.today.getFullYear(), bk.today.getMonth(), 1);
 
-    sms.quickButtons = toArray(document.querySelectorAll('[data-quick-date]'));
-    sms.quickButtons.forEach(function (b) {
-      var d = dates[b.getAttribute('data-quick-date')] || today;
+    var dates = { today: bk.today, tomorrow: addDays(bk.today, 1), weekend: weekendOf(bk.today) };
+    bk.quickButtons = toArray(document.querySelectorAll('[data-quick-date]'));
+    bk.quickButtons.forEach(function (b) {
+      var d = dates[b.getAttribute('data-quick-date')] || bk.today;
       b.setAttribute('data-date', toISO(d));
       var sub = b.querySelector('[data-qcd-sub]');
       if (sub) sub.textContent = fmtShort(d);
       b.addEventListener('click', function () {
-        if (!sms.dateInput) return;
         var iso = b.getAttribute('data-date');
-        sms.dateInput.value = (sms.dateInput.value === iso) ? '' : iso;
-        refreshSms();
+        if (bk.selected && toISO(bk.selected) === iso) {
+          bk.selected = null;                     // 같은 칩을 다시 누르면 해제
+        } else {
+          bk.selected = fromISO(iso);
+          bk.view = new Date(bk.selected.getFullYear(), bk.selected.getMonth(), 1);
+        }
+        clearDateError();
+        renderCal();
+        refreshBooking();
       });
     });
 
-    if (sms.dateInput) {
-      sms.dateInput.min = toISO(today);
-      sms.dateInput.addEventListener('change', refreshSms);
-      sms.dateInput.addEventListener('input', refreshSms);
+    if (bk.calPrev) {
+      bk.calPrev.addEventListener('click', function () {
+        bk.view = new Date(bk.view.getFullYear(), bk.view.getMonth() - 1, 1);
+        renderCal();
+      });
     }
+    if (bk.calNext) {
+      bk.calNext.addEventListener('click', function () {
+        bk.view = new Date(bk.view.getFullYear(), bk.view.getMonth() + 1, 1);
+        renderCal();
+      });
+    }
+    renderCal();
 
-    sms.timeButtons = toArray(document.querySelectorAll('[data-time]'));
-    sms.timeButtons.forEach(function (b) {
+    bk.slots = toArray(document.querySelectorAll('.slot[data-time]'));
+    bk.slots.forEach(function (b) {
       b.addEventListener('click', function () {
         var v = b.getAttribute('data-time');
-        sms.time = (sms.time === v) ? '' : v;
-        refreshSms();
+        bk.time = (bk.time === v) ? '' : v;
+        refreshBooking();
       });
     });
 
-    sms.interestButtons = toArray(document.querySelectorAll('[data-interest]'));
-    sms.interestButtons.forEach(function (b) {
+    bk.budgetButtons = toArray(document.querySelectorAll('[data-budget]'));
+    bk.budgetButtons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-budget');
+        bk.budget = (bk.budget === v) ? '' : v;
+        refreshBooking();
+      });
+    });
+
+    bk.interestButtons = toArray(document.querySelectorAll('[data-interest]'));
+    bk.interestButtons.forEach(function (b) {
       b.addEventListener('click', function () {
         var v = b.getAttribute('data-interest');
-        sms.interest = (sms.interest === v) ? '' : v;
-        refreshSms();
+        bk.interest = (bk.interest === v) ? '' : v;
+        refreshBooking();
       });
     });
 
-    [sms.nameInput, sms.phoneInput].forEach(function (el) {
-      if (el) el.addEventListener('input', refreshSms);
-    });
+    if (bk.nameInput) {
+      bk.nameInput.addEventListener('input', function () {
+        if (bk.nameInput.value.trim()) clearNameError();
+        refreshBooking();
+      });
+    }
+    if (bk.phoneInput) {
+      bk.phoneInput.addEventListener('input', function () {
+        var el = bk.phoneInput;
+        var raw = el.value;
+        var digits = raw.replace(/[^0-9]/g, '');
+        if (digits.slice(0, 2) === '01') {
+          digits = digits.slice(0, 11);
+          var out = digits;
+          if (digits.length > 3 && digits.length <= 7) out = digits.slice(0, 3) + '-' + digits.slice(3);
+          else if (digits.length > 7) out = digits.slice(0, 3) + '-' + digits.slice(3, digits.length - 4) + '-' + digits.slice(digits.length - 4);
+          if (out !== raw) el.value = out;
+        } else {
+          var cleaned = raw.replace(/[^0-9-]/g, '');
+          if (cleaned !== raw) el.value = cleaned;
+        }
+        if (isPhoneLike(el.value.trim())) clearPhoneError();
+        refreshBooking();
+      });
+    }
+    if (bk.memoInput) bk.memoInput.addEventListener('input', refreshBooking);
 
-    toArray(document.querySelectorAll('a[data-sms-link]')).forEach(function (a) {
-      a.addEventListener('click', function () { a.setAttribute('href', buildSmsHref()); });
-    });
+    if (bk.submit) {
+      bk.submit.addEventListener('click', function () {
+        var v = validateBooking();
+        if (!v.ok) {
+          var target = null;
+          if (!v.date) target = bk.calSide;
+          else if (!v.name) target = bk.nameInput;
+          else if (!v.phone) target = bk.phoneInput;
+          if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (!v.date) {
+            var day = bk.calGrid ? (bk.calGrid.querySelector('.cal-day.today:not(:disabled)') || bk.calGrid.querySelector('.cal-day:not(:disabled):not(.is-empty)')) : null;
+            if (day && day.focus) day.focus({ preventScroll: true });
+          } else if (!v.name && bk.nameInput) {
+            bk.nameInput.focus({ preventScroll: true });
+          } else if (!v.phone && bk.phoneInput) {
+            bk.phoneInput.focus({ preventScroll: true });
+          }
+          return;
+        }
+        openResult();
+      });
+    }
 
-    if (sms.copyBtn) {
-      sms.copyBtn.addEventListener('click', function () {
-        var text = currentMessage();
-        var done = function () { showToast('문자 내용이 복사되었습니다. 문자 앱에 붙여넣어 보내 주세요.'); };
-        var fail = function () { showToast('복사가 어려우면 미리보기 내용을 길게 눌러 복사해 주세요.'); };
+    if (bk.back) bk.back.addEventListener('click', closeResult);
+
+    if (bk.copy) {
+      bk.copy.addEventListener('click', function () {
+        var text = (bk.text && bk.text.textContent) || currentMessage();
+        var done = function () { showToast('예약 내용이 복사되었습니다. 문자 앱에 붙여넣어 보내 주세요.'); };
+        var fail = function () { showToast('복사가 어려우면 예약 내용을 길게 눌러 복사해 주세요.'); };
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(done, function () {
             if (legacyCopy(text)) done(); else fail();
@@ -1725,6 +2061,15 @@ a.rs-card:hover{transform:translateY(-2px)}
         else fail();
       });
     }
+
+    if (bk.sms) {
+      bk.sms.addEventListener('click', function () { bk.sms.setAttribute('href', buildSmsHref(currentMessage())); });
+    }
+
+    // 문자 앱 열기 직전에 한 번 더 최신 내용으로 href 갱신 (페이지 밖 일반 문자 링크)
+    toArray(document.querySelectorAll('a[data-sms-link]')).forEach(function (a) {
+      a.addEventListener('click', function () { a.setAttribute('href', buildSmsHref(currentMessage())); });
+    });
   }
 
   /* ---------- 라이트박스 ---------- */
@@ -1904,16 +2249,17 @@ a.rs-card:hover{transform:translateY(-2px)}
 
   /* ---------- init ---------- */
   syncContactDisplays();
-  initSms();
+  initBooking();
   initLightbox();
-  refreshSms();
+  refreshBooking();
   initMap();
 
   window.ARIA_UI = {
     config: CONFIG,
     currentMessage: currentMessage,
     buildSmsHref: buildSmsHref,
-    refresh: refreshSms,
+    refresh: refreshBooking,
+    validate: validateBooking,
     showToast: showToast
   };
 })();
