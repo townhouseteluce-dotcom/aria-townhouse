@@ -56,7 +56,8 @@
 | `entrance.jpg` | 1600×1067 | 단지 입구 전경 |
 | `plan-39-1f.jpg` / `plan-39-2f.jpg` | 1028×815 / 1028×904 | 39평 2층형 1·2층 평면도 |
 | `models/amora.jpg` 외 6종 | 1000px대 | 현장 시공 단독형 전원주택 모델 실사 |
-| `og-aria-v4.jpg` | 1200×630 | OG 대표 이미지 — v4 초록 마당·우드 데크 연출 컷 (index·simple 공통)
+| `og-aria-20261224.jpg` | 1200×630 | OG 대표 이미지 — 정원 연출 컷 + 텍스트 배지(파주 아리아 타운하우스 · 3억 원대 · 대지 100~150평 · 010-5533-4663 / 031-942-5004) (index 공통)
+| `og-aria-v4.jpg` | 1200×630 | 이전 OG 이미지 — v4 초록 마당·우드 데크 연출 컷 (백업·simple 원본)
 | `og-aria.jpg` | 1200×630 | 구 OG 이미지 — 36세대 항공뷰 크롭 (백업) |
 | `favicon.svg` | — | ARIA 모노그램 파비콘 |
 | `lp.css` | — | 랜딩 스타일 |
@@ -65,9 +66,9 @@
 
 - `index.html` head: title·description·keywords·canonical·OG·Twitter 카드·`Residence` JSON-LD(`numberOfAccommodationUnits: 36`)·`FAQPage` JSON-LD
 - `robots.txt`: 전 페이지 허용 + `https://xn--oy2b27nt6bba43pxa711p3ui.com/sitemap.xml`
-- `sitemap.xml`: 공식 도메인 기준 2건 (`/` · `/simple.html`)
+- `sitemap.xml`: 공식 도메인 기준 1건 (`/`) — `simple.html`은 `noindex, nofollow`·사이트맵 제외
 - `llms.txt`: 단지 요약 (공식 도메인 링크)
-- `index.html`·`simple.html` 모두 canonical·og:url·og:image(`assets/og-aria-v4.jpg`)를 공식 도메인으로 통일
+- `index.html`·`simple.html` 모두 canonical·og:url·og:image(`assets/og-aria-20261224.jpg`)를 공식 도메인으로 통일
 
 ## 배포
 
