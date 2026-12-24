@@ -276,3 +276,53 @@ main#main{display:block}
 .reserve-head .title .hl{color:var(--gold-deep);box-shadow:inset 0 -0.28em 0 rgba(234,216,175,.7);padding:0 4px}
 .maplink.is-earth{background:linear-gradient(135deg,#FFFBF3,#FBF0D8);border-color:var(--gold-line)}
 .mpin-home{box-shadow:0 8px 16px -4px rgba(126,90,8,.7)}
+
+/* =========================================================
+   방문 예약 즉시 모달 (#bookModal — 모든 '방문 예약' 버튼 자리에서 열림, 2026-12-24)
+   ========================================================= */
+html.bm-open{overflow:hidden}
+#bookingCard{scroll-margin-top:calc(var(--ch-all) + 14px)}
+.bm-pop{position:fixed;inset:0;z-index:250;display:none;align-items:flex-end;justify-content:center;background:rgba(24,17,8,.6);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.bm-pop.open{display:flex}
+.bm-card,.bm-card *{box-sizing:border-box}
+.bm-card{position:relative;width:100%;max-width:470px;max-height:calc(100dvh - 16px);overflow-y:auto;background:linear-gradient(170deg,#FFFFFF 0%,#FFFBF3 62%,#FFF6E2 100%);border:1px solid var(--gold-line);border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -20px 60px -24px rgba(50,34,10,.55);padding:18px 16px calc(14px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch;color:var(--ink);text-align:left;letter-spacing:0}
+.bm-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,rgba(184,134,11,0),#C4932E 50%,rgba(184,134,11,0))}
+@media(min-width:640px){.bm-pop{align-items:center;padding:24px}.bm-card{border-radius:16px;border-bottom:1px solid var(--gold-line);padding:24px 24px 20px;box-shadow:0 40px 80px -30px rgba(50,34,10,.6)}}
+.bm-card:focus{outline:none}
+.bm-x{position:absolute;right:8px;top:8px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--gold-line);border-radius:50%;color:var(--ink-2);padding:0;cursor:pointer}
+.bm-x:hover{border-color:var(--gold);color:var(--gold-deep)}
+.bm-x svg{width:15px;height:15px}
+.bm-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#FFF1CB;border:1px solid rgba(184,134,11,.5);font-size:11.5px;font-weight:800;color:var(--gold-deep);letter-spacing:-.01em;line-height:1.4}
+.bm-badge svg{width:12px;height:12px;color:var(--gold)}
+.bm-title{margin:8px 0 0;padding:0;font-size:clamp(20px,5.6vw,24px);line-height:1.3;font-weight:800;letter-spacing:-.04em;color:var(--ink);border:0;font-family:var(--sans)}
+.bm-title em{font-style:normal;color:var(--gold)}
+.bm-desc{margin:7px 0 0;padding:0;font-size:13px;line-height:1.6;color:var(--ink-2);word-break:keep-all;font-weight:400}
+.bm-desc b{color:var(--ink);font-weight:800}
+.bm-desc b.bm-gift{color:var(--gold-deep);font-weight:800}
+.bm-form{display:grid;gap:8px;margin-top:11px}
+.bm-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:400px){.bm-row2{grid-template-columns:1fr}}
+.bm-form .field{margin:0;display:block}
+.bm-form label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
+.bm-form label .req{color:#B0532C;margin-left:2px}
+.bm-form label .opt{font-size:11px;font-weight:600;color:var(--muted);margin-left:3px}
+.bm-form input[type="text"],.bm-form input[type="tel"],.bm-form input[type="date"]{width:100%;min-height:46px;border:1px solid rgba(124,90,34,.28);background:#fff;border-radius:10px;padding:11px 13px;margin:0;font:inherit;font-size:14.5px;color:var(--ink);-webkit-appearance:none;appearance:none}
+.bm-form input::placeholder{color:rgba(34,30,25,.4)}
+.bm-form input:focus{outline:none;border-color:var(--gold);background:#FFFDF7;box-shadow:0 0 0 3px rgba(176,138,62,.18)}
+.bm-form input::-webkit-calendar-picker-indicator{filter:none}
+.bm-err{display:none;margin:2px 0 0;font-size:12.5px;font-weight:700;color:#B0532C;line-height:1.5}
+.bm-err.on{display:block}
+.bm-sms{width:100%;min-height:50px;font-size:15px;font-weight:800;gap:7px;margin-top:10px}
+.bm-toast{display:none;margin:8px 0 0;padding:8px 11px;border-radius:6px;background:var(--ink);color:#FFF6DC;font-size:12.5px;font-weight:700;line-height:1.5;text-align:center}
+.bm-toast.on{display:block}
+.bm-tels{display:grid;grid-template-columns:1fr;gap:7px;margin-top:8px}
+.bm-tels .btn{min-height:44px;padding:0 8px;font-size:12.5px;gap:5px;white-space:nowrap;width:100%}
+.bm-tels .btn svg{width:14px;height:14px}
+.bm-copy-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
+.bm-copy{background:none;border:none;padding:4px 2px;font:inherit;font-size:12px;font-weight:700;color:var(--gold-deep);text-decoration:underline;cursor:pointer}
+.bm-copy-ok{font-size:12px;color:#2C6A47;text-align:center;height:0;overflow:hidden;transition:.2s}
+.bm-copy-ok.on{height:18px}
+.bm-preview{margin:6px 0 0;padding:8px 10px;border:1px dashed rgba(150,105,10,.4);border-radius:6px;background:#FFFDF8;font:inherit;font-family:inherit;font-size:11.5px;line-height:1.55;color:#4A4236;white-space:pre-wrap;word-break:break-all;max-height:132px;overflow-y:auto;-webkit-user-select:all;user-select:all}
+.bm-note{margin:7px 0 0;font-size:11.5px;color:var(--muted);line-height:1.55;text-align:left}
+.bm-more{display:flex;align-items:center;justify-content:center;min-height:38px;margin-top:8px;border-top:1px dashed rgba(150,105,10,.3);padding-top:8px;font-size:12.5px;font-weight:800;color:var(--gold-deep);text-decoration:none}
+.bm-more:hover{color:#5A4306}
