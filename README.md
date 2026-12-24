@@ -10,6 +10,14 @@
 - **연락처 설정 한 곳**: `assets/aria-ui.js` 상단 `CONFIG`(`TEL_NUMBER`·`TEL_DISPLAY`·`SMS_NUMBER`·`SMS_DISPLAY`). 번호를 바꿀 때는 이 파일과 HTML에 적힌 표기만 바꾸면 됨
 - **브랜드**: 상단·본문·푸터 주소는 `아리아 타운하우스 공식 분양홍보관 / ARIA TOWNHOUSE`. 푸터 사업자 표기만 `(주)하우스링(HOUSE RING)` 정보 유지
 
+## v3 초압축 허브 개편 (2026-12-24)
+
+- `index.html` — 화이트+리치골드(light only) 초압축 허브. 밝은 히어로(클릭 → `/gallery/`) → 클릭 요약 4칸 → 사전예약 럭키박스 배너 → 메뉴 타일 5개 → 연출 이미지 6장 2×3 → 입지 핵심 3줄 → 오시는 길 → 간결 푸터 + 하단 고정 바.
+- 상단 고정 컴팩트 헤더 + 항상 보이는 가로 5탭 바: `/price/`(평형·분양가) · `/location/`(입지 환경) · `/gallery/`(갤러리) · `/faq/`(계산기·FAQ) · `/contact/`(분양 문의).
+- 첫 접속 다이렉트 방문 안내 팝업(`#enterPop`) — `sessionStorage`(`aria_ep_seen`)로 세션당 1회, `오늘 그만 보기`는 `localStorage`(`aria_ep_hide_date`). 100% 사전예약제 + 사전예약 방문 전원 럭키박스 증정 안내.
+- 서브페이지 5개는 기존 상세 섹션을 손실 없이 분리 이동. `assets/aria-site.css`(기존 상세 CSS), `assets/aria-hub.css`(허브·화이트+골드), `assets/aria-hub.js`(드로어·팝업), `assets/aria-map.js`(주변 지도), `assets/aria-calc.js`(계산기).
+- `simple.html`은 그대로(noindex). `sitemap.xml`에 신규 5URL 추가.
+
 ## 핵심 콘셉트 (v2)
 
 - **1·2차 총 36세대**: 1차 11세대(현장 시공 단독형 8 + 건축 중 3) 우선 분양 + 2차 25세대 확장 예정
