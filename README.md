@@ -18,6 +18,18 @@
 - 서브페이지 5개는 기존 상세 섹션을 손실 없이 분리 이동. `assets/aria-site.css`(기존 상세 CSS), `assets/aria-hub.css`(허브·화이트+골드), `assets/aria-hub.js`(드로어·팝업), `assets/aria-map.js`(주변 지도), `assets/aria-calc.js`(계산기).
 - `simple.html`은 그대로(noindex). `sitemap.xml`에 신규 5URL 추가.
 
+## /blog/ 칼럼·지역 정보 신설 + 메인 초간편 예약 폼 (2026-12-24)
+
+- **`/blog/` 목록** — 칼럼 3편 카드 + 태그 바(전체 · #파주 타운하우스 · #영도초·교육 · #분양가·실입주금 · #사전예약·방문) + 면책·CTA. `Blog`·`BreadcrumbList` JSON-LD.
+- **칼럼 3편**(`Article` + `FAQPage` + `BreadcrumbList` JSON-LD, 각 글 본문에 `/price/`·`/location/`·`/faq/`·`/contact/` 내부 링크, 연출 이미지 고지):
+  1. `blog/paju-yeongdo-270m-house-checklist/` — 파주 금촌역·영도초 270m, 아이 키우기 좋은 3억 원대 마당 있는 집 체크리스트
+  2. `blog/paju-100pyeong-detached-vs-apartment/` — 대지 100~150평 단독형 vs 파주 아파트, 실입주금·주차·관리비 한눈에 비교
+  3. `blog/paju-wolrong-wijeon-ri-visit-7-checks/` — 파주 월롱면 위전리 전원주택 방문 전 꼭 확인할 7가지 (100% 사전예약제·럭키박스)
+- **태그 4개** — `blog/tag/paju-townhouse/`(3편) · `yeongdo-school/`(1) · `price-compare/`(2) · `visit-guide/`(1).
+- **메인(`index.html`)** — `최신 칼럼·지역 정보 3편` 카드 + 핵심 태그 칩, `초간편 관심고객등록 · 방문예약 폼`(`#quick-reserve`, 성함·연락처·방문 희망일 → `sms:01055334663` 예약 문자, 휴대폰에서는 문자 앱 자동 열림, PC는 버튼/복사, 전화 031-942-5004, 럭키박스 안내). 서버 저장 없음. 스크립트 `assets/aria-quick.js`.
+- **헤더·드로어·푸터**에 `칼럼·정보`(/blog/) 링크 추가(가로 5탭은 그대로). 스타일 `assets/aria-blog.css`.
+- **`sitemap.xml`** — 6 URL → 14 URL(/blog/, 칼럼 3편, 태그 4개 추가). `llms.txt`에 칼럼 링크 추가.
+
 ## 핵심 콘셉트 (v2)
 
 - **1·2차 총 36세대**: 1차 11세대(현장 시공 단독형 8 + 건축 중 3) 우선 분양 + 2차 25세대 확장 예정

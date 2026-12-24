@@ -21,6 +21,11 @@
 - [갤러리](https://xn--oy2b27nt6bba43pxa711p3ui.com/gallery/): 동네 산책 연출 이미지, 정원·마당·거실 연출 이미지 10컷, 36세대 항공뷰 조감도, 숏필름 39초·항공뷰 미리보기
 - [계산기·FAQ](https://xn--oy2b27nt6bba43pxa711p3ui.com/faq/): 10초 실입주금·대출·취등록세 미니 계산기, 자주 묻는 질문 6문항(FAQPage 구조화데이터)
 - [분양 문의·방문 예약](https://xn--oy2b27nt6bba43pxa711p3ui.com/contact/): 100% 사전예약제, 달력·시간대·예산대 선택 방문 예약 폼 → 직영 문자 010-5533-4663, 전화 상담 031-942-5004, 럭키박스 증정 안내
+- [칼럼·지역 정보](https://xn--oy2b27nt6bba43pxa711p3ui.com/blog/): 알짜 칼럼 3편과 태그 — 아이 키우기 체크리스트(영도초 270m), 대지 100~150평 단독형 vs 파주 아파트 비교, 방문 전 확인할 7가지(100% 사전예약제·럭키박스)
+  - [파주 금촌역·영도초 270m, 아이 키우기 좋은 3억 원대 마당 있는 집 체크리스트](https://xn--oy2b27nt6bba43pxa711p3ui.com/blog/paju-yeongdo-270m-house-checklist/)
+  - [대지 100~150평 단독형 vs 파주 아파트, 실입주금·주차·관리비 한눈에 비교](https://xn--oy2b27nt6bba43pxa711p3ui.com/blog/paju-100pyeong-detached-vs-apartment/)
+  - [파주 월롱면 위전리 전원주택 방문 전 꼭 확인할 7가지 (100% 사전예약제·럭키박스)](https://xn--oy2b27nt6bba43pxa711p3ui.com/blog/paju-wolrong-wijeon-ri-visit-7-checks/)
+  - 태그: [파주 타운하우스](https://xn--oy2b27nt6bba43pxa711p3ui.com/blog/tag/paju-townhouse/) · [영도초·교육 환경](https://xn--oy2b27nt6bba43pxa711p3ui.com/blog/tag/yeongdo-school/) · [분양가·실입주금 비교](https://xn--oy2b27nt6bba43pxa711p3ui.com/blog/tag/price-compare/) · [사전예약·방문 안내](https://xn--oy2b27nt6bba43pxa711p3ui.com/blog/tag/visit-guide/)
 - [사이트맵](https://xn--oy2b27nt6bba43pxa711p3ui.com/sitemap.xml)
 
 ## 유의 사항
