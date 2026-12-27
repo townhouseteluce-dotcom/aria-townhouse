@@ -1,13 +1,17 @@
 User-agent: *
 Allow: /
+Disallow: /report/
 
 User-agent: Yeti
 Allow: /
+Disallow: /report/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /report/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /report/
 
 Sitemap: https://xn--oy2b27nt6bba43pxa711p3ui.com/sitemap.xml
